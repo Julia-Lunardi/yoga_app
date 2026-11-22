@@ -1,0 +1,92 @@
+---
+import Logo from './Logo.astro';
+
+const onHome = Astro.url.pathname === '/';
+const home = (hash: string) => (onHome ? `#${hash}` : `/#${hash}`);
+const links = [
+  { label: 'How it works', href: home('how') },
+  { label: 'Practise together', href: home('together') },
+  { label: 'Pose paths', href: home('paths') },
+  { label: 'For teachers', href: '/teachers' },
+];
+const joinHref = Astro.url.pathname.startsWith('/teachers') ? '#join' : home('join');
+---
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a href="/" class="nav__home" aria-label="Mat & Meet, home"><Logo id="nav" /></a>
+    <nav class="nav__links" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} aria-current={l.href === Astro.url.pathname ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="nav__end">
+      <a href={joinHref} class="btn btn--ink nav__cta">Join the pilot</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="nav__menu" hidden>
+    <nav class="wrap" aria-label="Main, mobile">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={joinHref} class="btn btn--ink">Join the pilot</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav__toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.hidden = !open;
+    };
+    toggle.addEventListener('click', () => set(menu.hidden));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  }
+</script>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(255 251 248 / 0.88);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav__bar { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .nav__home { color: var(--plum); text-decoration: none; }
+  .nav__links { display: flex; gap: 28px; }
+  .nav__links a { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav__links a:hover, .nav__links a[aria-current='page'] { color: var(--ink); }
+  .nav__end { display: flex; align-items: center; gap: 8px; }
+  .nav__cta { padding: 13px 18px; }
+
+  .nav__toggle {
+    display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer;
+    position: relative; color: var(--ink);
+  }
+  .nav__toggle span {
+    position: absolute; left: 12px; right: 12px; height: 1.5px; background: currentColor;
+    transition: transform .25s, top .25s;
+  }
+  .nav__toggle span:first-child { top: 17px; }
+  .nav__toggle span:last-child { top: 25px; }
+  .nav__toggle[aria-expanded='true'] span:first-child { top: 21px; transform: rotate(45deg); }
+  .nav__toggle[aria-expanded='true'] span:last-child { top: 21px; transform: rotate(-45deg); }
+
+  .nav__menu { border-top: 1px solid var(--line); background: var(--paper); }
+  .nav__menu nav { display: flex; flex-direction: column; padding-top: 8px; padding-bottom: 20px; }
+  .nav__menu a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 15px; }
+  .nav__menu .btn { margin-top: 18px; justify-content: center; }
+
+  @media (max-width: 960px) {
+    .nav__links { display: none; }
+    .nav__toggle { display: block; }
+  }
+  @media (max-width: 480px) {
+    .nav__cta { display: none; }
+  }
+</style>

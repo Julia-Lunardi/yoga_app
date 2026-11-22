@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import Join from '../components/Join.astro';
+import { PROTOTYPE_URL } from '../site';
+
+const steps = [
+  {
+    title: 'Choose your places',
+    body: 'Pick up to three places where you like to practise. We only match you with people who chose at least one of the same.',
+  },
+  {
+    title: 'Add the times you’re free',
+    body: 'The weekly times that usually work for you. It’s only a starting point: you confirm every session yourself.',
+  },
+  {
+    title: 'Choose how you’d like to practise',
+    body: 'On your own, with one buddy, or with a few. Led by a teacher, or following a guided step from the app.',
+  },
+  {
+    title: 'Say hello, then meet on the mat',
+    body: 'Chat to agree the details. When you’ve both said yes, the room is booked and your places are saved. Just bring your mat.',
+  },
+];
+
+const paths = ['Crow', 'Wheel', 'Handstand', 'Front splits', 'Headstand'];
+
+const tryList = [
+  'Book a class in Kolding',
+  'Find a buddy: Sofie has a request waiting for you',
+  'Check in on your Crow path',
+  'Tap “I’m a teacher” to see the teacher side',
+];
+---
+<Base
+  title="Mat & Meet: yoga with people near you"
+  description="Find people nearby who want to practise yoga when you do, and a room for you both. Starting with a small pilot in Kolding."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow rise">Starting in Kolding</p>
+        <h1 class="hero__title rise" style="animation-delay:.06s">Practise yoga with people near you.</h1>
+        <p class="lead rise" style="animation-delay:.14s">
+          Tell us where and when you like to practise. Mat &amp; Meet finds people nearby who want the same,
+          and a room for you both.
+        </p>
+        <div class="hero__ctas rise" style="animation-delay:.22s">
+          <a href={PROTOTYPE_URL} target="_blank" rel="noopener" class="btn btn--primary">Try the prototype <span aria-hidden="true">↗</span></a>
+          <a href="#join" class="link">Join the pilot</a>
+        </div>
+        <p class="small hero__note rise" style="animation-delay:.3s">
+          A small pilot for people who practise, and the teachers who lead them.
+        </p>
+      </div>
+      <div class="hero__art art">
+        <img src="/images/hero-seated.jpg" alt="Illustration of a woman sitting cross-legged on a mat in warm afternoon light." width="864" height="1152" />
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="section">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2">Four small steps to your mat.</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step">
+            <span class="step__n">Step {i + 1}</span>
+            <h3 class="step__title">{s.title}</h3>
+            <p class="body">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="small steps__aside">
+        Just want a class? Choose a place, a class and a time, and your place is saved. Bring your mat, and we’ll see you there.
+      </p>
+    </div>
+  </section>
+
+  <!-- Practise together -->
+  <section id="together" class="section section--wash">
+    <div class="wrap split">
+      <div class="split__art art">
+        <img src="/images/friends-loft.jpg" alt="Illustration of three friends practising warrior pose together in a bright loft." width="1280" height="720" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">Practise together</p>
+        <h2 class="h2">Someone to share the mat with.</h2>
+        <p class="lead split__lead">
+          Before you meet, you see a short profile: how long they’ve practised, what they’d like to work on,
+          the languages they speak and the times you share.
+        </p>
+        <ul class="ticks">
+          <li><strong>One buddy, or a few.</strong> Invite up to three people to the same session, or ask to join an open group.</li>
+          <li><strong>It goes ahead at the first yes.</strong> Others can still join until it starts.</li>
+          <li><strong>No messages out of the blue.</strong> A chat only opens once one of you suggests a session.</li>
+          <li><strong>Block and report</strong> are always one tap away.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pose paths -->
+  <section id="paths" class="section">
+    <div class="wrap split split--flip">
+      <div>
+        <p class="eyebrow">Pose paths</p>
+        <h2 class="h2">A pose to work toward, one step at a time.</h2>
+        <p class="lead split__lead">
+          Choose a pose you’d love to reach and follow a path of small steps. Before you move on, there’s a short
+          check: can you hold this step comfortably for a little while?
+        </p>
+        <ul class="chips" aria-label="Paths in the app">
+          {paths.map((p) => <li>{p}</li>)}
+        </ul>
+        <ul class="ticks">
+          <li><strong>Safety first.</strong> A few honest health questions come before each path. If it isn’t right for you now, we’ll say so.</li>
+          <li><strong>Estimates, not promises.</strong> The timeline is a guess. You move on when you’re ready, not when the calendar says.</li>
+          <li><strong>Some steps need a teacher.</strong> The last headstand step is signed off in person.</li>
+        </ul>
+        <p class="small">Paths are drafted from published sources and are being reviewed by teachers.</p>
+      </div>
+      <div class="split__art art">
+        <img src="/images/problem-next-step.jpg" alt="Illustration of a woman on her mat looking up at a tangle of yoga pose sketches, with a dotted path leading to her." width="1024" height="1024" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Prototype -->
+  <section id="prototype" class="section section--ink">
+    <div class="wrap proto">
+      <div>
+        <p class="eyebrow">Have a look around</p>
+        <h2 class="h2">The app, before it’s an app.</h2>
+        <p class="proto__text">
+          Right now Mat &amp; Meet is a clickable prototype. Create an account (any details work), choose your places
+          and times, and see how it feels. The people, places and dates inside are made up while we build the rest
+          with our first testers.
+        </p>
+        <a href={PROTOTYPE_URL} target="_blank" rel="noopener" class="btn btn--paper">Open the prototype <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="proto__try">
+        <p class="proto__head">Things to try</p>
+        <ol>
+          {tryList.map((t) => <li>{t}</li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teachers teaser -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__art art">
+        <img src="/images/teacher-guiding.jpg" alt="Illustration of a yoga teacher gently guiding two students resting in child’s pose." width="1536" height="1024" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">For yoga teachers</p>
+        <h2 class="h2">Teach in more than one place? One schedule for all of it.</h2>
+        <p class="lead split__lead">
+          Your classes in every room, in one calendar. Add a class in four short steps, set the hours you can teach,
+          and see who’s coming. Busy rooms and clashes simply can’t be picked.
+        </p>
+        <a href="/teachers" class="btn btn--ink">How it works for teachers <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kolding + who we are -->
+  <section id="kolding" class="section section--wash">
+    <div class="wrap kolding">
+      <div>
+        <p class="eyebrow">Where we’re starting</p>
+        <h2 class="h2">Kolding first.</h2>
+        <p class="lead split__lead">
+          We’re starting small, in one town, so we can get it right with the people who actually use it.
+          When it works in Kolding, we’ll bring it to more towns and cities in Denmark.
+        </p>
+        <p class="small kolding__later">
+          Later on: pass on yoga gear you no longer use to someone nearby, and pick up props at your next session.
+        </p>
+      </div>
+      <div class="kolding__who">
+        <p class="eyebrow">Who we are</p>
+        <p class="kolding__names">Chandana &amp; Julia</p>
+        <p class="body">
+          We’re building Mat &amp; Meet in Denmark, and we’d love to build it with you. Tell us what would make it
+          easier for you to get on the mat.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Join
+    heading="Be one of the first on the mat."
+    intro="Tell us a little about yourself and we’ll write before the first sessions in Kolding."
+  />
+</Base>
+
+<style>
+  .hero { padding: clamp(40px, 6vw, 72px) 0 clamp(64px, 8vw, 104px); }
+  .hero__grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .hero__title { font-size: clamp(2.6rem, 6.4vw, 4.4rem); line-height: 1; letter-spacing: -0.025em; color: var(--plum); margin: 22px 0 26px; }
+  .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 34px; }
+  .hero__note { margin-top: 28px; max-width: 36ch; }
+  .hero__art { aspect-ratio: 3 / 4; max-height: 640px; justify-self: end; width: 100%; max-width: 480px; }
+
+  .head { max-width: 720px; }
+  .steps { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: s; }
+  .step { border-top: 1px solid rgb(58 47 74 / 0.2); padding-top: 22px; }
+  .step__n { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rust); }
+  .step__title { font-size: 1.3rem; margin: 12px 0 10px; }
+  .steps__aside { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 80px); align-items: center; }
+  .split__art { aspect-ratio: 4 / 3; }
+  .split__lead { margin: 20px 0 28px; }
+  .ticks { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }
+  .ticks li { position: relative; padding-left: 22px; font-size: 15px; color: var(--muted); }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+  .ticks strong { color: var(--ink); font-weight: 600; }
+  #paths .split__art { aspect-ratio: 1; }
+
+  .chips { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 7px 14px; border: 1px solid rgb(58 47 74 / 0.2); border-radius: 999px; font-size: 13px; font-weight: 600; }
+
+  .proto { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 80px); }
+  .proto__text { margin: 22px 0 34px; max-width: 54ch; font-size: 15px; line-height: 1.75; color: rgb(255 251 248 / 0.88); }
+  .proto__try { border-top: 1px solid rgb(255 251 248 / 0.2); padding-top: 26px; }
+  .proto__head { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255 251 248 / 0.7); }
+  .proto__try ol { margin: 18px 0 0; padding-left: 20px; display: grid; gap: 14px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 300; }
+  .proto__try li::marker { color: var(--peach); font-size: .9em; }
+
+  .kolding { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 80px); }
+  .kolding__later { padding-top: 18px; border-top: 1px solid rgb(58 47 74 / 0.15); max-width: 52ch; }
+  .kolding__who { border-top: 1px solid rgb(58 47 74 / 0.2); padding-top: 24px; align-self: start; }
+  .kolding__names { font-family: var(--font-display); font-size: 1.6rem; font-weight: 300; margin: 12px 0 10px; }
+
+  @media (max-width: 960px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 860px) {
+    .hero__grid, .split, .proto, .kolding { grid-template-columns: 1fr; }
+    .hero__art { justify-self: stretch; max-width: none; aspect-ratio: 4 / 3; }
+    .split--flip .split__art { order: -1; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>

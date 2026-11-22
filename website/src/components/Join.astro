@@ -1,0 +1,127 @@
+---
+interface Props {
+  role?: 'practise' | 'teacher' | 'venue';
+  heading: string;
+  intro: string;
+}
+const { role = 'practise', heading, intro } = Astro.props;
+const roles = [
+  { value: 'practise', label: 'I’d like to practise' },
+  { value: 'teacher', label: 'I teach yoga' },
+  { value: 'venue', label: 'I have a room to offer' },
+];
+---
+<section id="join" class="section section--wash join">
+  <div class="wrap join__grid">
+    <div>
+      <p class="eyebrow">Join the pilot</p>
+      <h2 class="h2">{heading}</h2>
+      <p class="lead join__intro">{intro}</p>
+      <ul class="join__notes small">
+        <li><strong>Practising:</strong> you get the app early and a place in the first sessions.</li>
+        <li><strong>Teaching:</strong> we agree the room, the time and the format with you first.</li>
+        <li><strong>A room:</strong> we’re looking for a calm indoor space in Kolding for small groups.</li>
+      </ul>
+    </div>
+
+    <div class="join__card">
+      <form class="join__form" novalidate>
+        <div class="join__row">
+          <label>
+            <span>Your name</span>
+            <input name="name" type="text" autocomplete="name" placeholder="First name is fine" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+        </div>
+        <label>
+          <span>I’m joining because</span>
+          <select name="role">
+            {roles.map((r) => <option value={r.value} selected={r.value === role}>{r.label}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>Where do you live? <em>(optional)</em></span>
+          <input name="city" type="text" placeholder="Kolding, or nearby" />
+        </label>
+        <label>
+          <span>Anything you’d like us to know? <em>(optional)</em></span>
+          <textarea name="message" rows="3" placeholder="How long you’ve practised, the times that suit you, or what you teach."></textarea>
+        </label>
+        <p class="join__error" role="alert" hidden></p>
+        <div class="join__actions">
+          <button type="submit" class="btn btn--primary">Count me in</button>
+          <p class="small">No payment, no commitment. We only use your details to write to you about the pilot.</p>
+        </div>
+      </form>
+      <div class="join__done" hidden>
+        <p class="eyebrow">Thank you</p>
+        <h3 class="join__done-title">Lovely to hear from you<span class="join__done-name"></span>.</h3>
+        <p class="body">We’ll write before the first sessions in Kolding, with dates and what’s involved. Nothing else in the meantime.</p>
+        <p class="join__preview small">Preview build: this form isn’t connected yet, so nothing was sent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.join__form').forEach((form) => {
+    const card = form.closest('.join__card')!;
+    const error = form.querySelector<HTMLElement>('.join__error')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
+        error.textContent = 'Please add your name and an email we can reach you at.';
+        error.hidden = false;
+        return;
+      }
+      error.hidden = true;
+      card.querySelector('.join__done-name')!.textContent = `, ${name.split(' ')[0]}`;
+      form.hidden = true;
+      card.querySelector<HTMLElement>('.join__done')!.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .join__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 80px); }
+  .join__intro { margin-top: 22px; }
+  .join__notes { list-style: none; padding: 24px 0 0; margin: 32px 0 0; border-top: 1px solid rgb(58 47 74 / 0.15); display: grid; gap: 10px; }
+  .join__notes strong { color: var(--ink); font-weight: 600; }
+  .join__card { background: var(--sheet); border: 1px solid rgb(58 47 74 / 0.15); padding: clamp(24px, 4vw, 40px); }
+  .join__form { display: grid; gap: 20px; }
+  .join__row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .join__form label span {
+    display: block; margin-bottom: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
+  .join__form em { font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .join__form input, .join__form select, .join__form textarea {
+    width: 100%; padding: 13px 15px; border-radius: 3px;
+    border: 1px solid rgb(58 47 74 / 0.25); background: var(--sheet);
+    font: 500 15px/1.5 var(--font-body); color: var(--ink);
+  }
+  .join__form textarea { resize: vertical; }
+  .join__form input::placeholder, .join__form textarea::placeholder { color: rgb(103 93 115 / 0.7); }
+  .join__form input:focus, .join__form select:focus, .join__form textarea:focus {
+    outline: none; border-color: var(--plum); box-shadow: 0 0 0 1px var(--plum);
+  }
+  .join__error { color: hsl(0 68% 40%); font-size: 14px; }
+  .join__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+  .join__actions .small { max-width: 30ch; font-size: 12px; }
+  .join__done { min-height: 320px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .join__done[hidden] { display: none; }
+  .join__done-title { font-size: 1.75rem; font-weight: 300; }
+  .join__preview { margin-top: 12px; padding: 10px 12px; background: var(--mist); }
+  @media (max-width: 860px) {
+    .join__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .join__row { grid-template-columns: 1fr; }
+  }
+</style>
