@@ -1,0 +1,252 @@
+---
+import Base from '../layouts/Base.astro';
+import Join from '../components/Join.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// icon paths and tile colours from the app prototype's Shop tab
+const ICON = {
+  mat: 'M7 7a4 4 0 1 0 0 8h13V7H7zM7 9.5a1.5 1.5 0 1 0 0 3',
+  block: 'M4 9l8-4 8 4v7l-8 4-8-4zM4 9l8 4 8-4M12 13v7',
+  strap: 'M5 19C5 9 19 9 19 19M9 4h6v4H9z',
+  bolster: 'M6 8h12a3 4 0 0 1 0 8H6a3 4 0 0 1 0-8zM6 8a3 4 0 0 0 0 8',
+  blanket: 'M4 6h16v12H4zM4 10h16M4 14h16',
+  cushion: 'M4 13c0-3 3.6-5 8-5s8 2 8 5-3.6 5-8 5-8-2-8-5zM4 13c2 1.5 5 2.2 8 2.2s6-.7 8-2.2',
+  wheel: 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10',
+  clothing: 'M8 4h8l1 16h-4l-1-9-1 9H7z',
+  book: 'M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11',
+};
+const TILE = ['#e7def4', '#fae3d6', '#efe6f1'];
+
+const COPY = {
+  en: {
+    title: 'Mat & More | Mat & Meet',
+    description: 'Props for your practice from Mat & Meet, and pre-loved yoga gear from people nearby. Coming soon.',
+    eyebrow: 'Mat & More',
+    soon: 'Coming soon',
+    h1: 'Kit for your practice, new or pre-loved.',
+    lead: 'Props chosen by us, and yoga gear passed on between people nearby. Pick it up at your next session, so there’s nothing to ship.',
+    note: 'We’re still choosing what to stock, so nothing is for sale yet.',
+    notify: 'Tell me when it opens',
+    heroAlt: 'Illustration of a wooden shelf with rolled yoga mats, cork blocks, a bolster, a folded blanket and a small plant.',
+    tabsLabel: 'Mat & More',
+    tabs: ['From us', 'Pre-loved'],
+    oursIntro: 'Props for everyday practice. Collect them at your next session.',
+    products: [
+      ['mat', 'Studio mat', 'A grippy 4 mm mat that rolls up small enough to carry to the hall.', 'Sage · Clay · Ink'],
+      ['block', 'Cork block', 'Firm support for crow, half splits and seated poses.', 'Standard · Slim'],
+      ['strap', 'Cotton strap', 'Helps you reach in hamstring stretches and shoulder openers.', '2.5 m · 3 m'],
+      ['bolster', 'Bolster', 'For restorative poses and supported backbends.', 'Sage · Clay'],
+      ['blanket', 'Wool blanket', 'Warm for final rest, and folds into a firm cushion.', 'Oat · Ink'],
+    ],
+    lovedIntro: 'Yoga gear from people near you, handed over in person.',
+    examples: 'Examples of what you might find',
+    listings: [
+      ['mat', 'Thick 6 mm mat', 'Good', 'Kolding'],
+      ['block', 'Two foam blocks', 'Like new', 'Kolding'],
+      ['cushion', 'Meditation cushion', 'Good', 'Middelfart'],
+      ['clothing', 'Practice leggings, size M', 'Like new', 'Kolding'],
+      ['book', 'Yoga anatomy book', 'Good', 'Vejle'],
+      ['wheel', 'Yoga wheel', 'Used', 'Kolding'],
+    ],
+    lovedEyebrow: 'Pre-loved',
+    lovedH2: 'Pass it on to someone nearby.',
+    lovedAlt: 'Illustration of two people handing a rolled yoga mat to each other beside a basket of mats, blocks and a strap.',
+    lovedTicks: [
+      ['Free to list.', ''],
+      ['Hand it over in person,', 'at a session or a Mat & Meet place.'],
+      ['Buyer protection.', 'The money is held until the item is collected and it’s as described.'],
+      ['Yoga gear only:', 'mats, props, clothing for practice and yoga books.'],
+    ],
+    join: { eyebrow: 'Mat & More', heading: 'Want to know when it opens?', intro: 'Leave your details and we’ll write when Mat & More opens. Nothing else.' },
+  },
+  da: {
+    title: 'Mat & More | Mat & Meet',
+    description: 'Rekvisitter til din yoga fra Mat & Meet og brugt yogaudstyr fra folk i nærheden. Kommer snart.',
+    eyebrow: 'Mat & More',
+    soon: 'Kommer snart',
+    h1: 'Udstyr til din yoga, nyt eller brugt.',
+    lead: 'Rekvisitter udvalgt af os og yogaudstyr, der går videre mellem folk i nærheden. Hent det til din næste session, så der er intet at sende.',
+    note: 'Vi er stadig ved at vælge, hvad vi skal have, så intet er til salg endnu.',
+    notify: 'Giv mig besked, når den åbner',
+    heroAlt: 'Illustration af en træhylde med rullede yogamåtter, korkblokke, en bolster, et foldet tæppe og en lille plante.',
+    tabsLabel: 'Mat & More',
+    tabs: ['Fra os', 'Genbrug'],
+    oursIntro: 'Rekvisitter til din daglige yoga. Hent dem til din næste session.',
+    products: [
+      ['mat', 'Studiemåtte', 'En skridsikker 4 mm måtte, der kan rulles så lille, at den er nem at tage med.', 'Grøn · Terrakotta · Mørkeblå'],
+      ['block', 'Korkblok', 'Fast støtte til kragen, halv spagat og siddende stillinger.', 'Standard · Slank'],
+      ['strap', 'Bomuldsstrop', 'Hjælper dig med at nå i stræk for baglår og skuldre.', '2,5 m · 3 m'],
+      ['bolster', 'Bolster', 'Til restorative stillinger og støttede bagoverbøjninger.', 'Grøn · Terrakotta'],
+      ['blanket', 'Uldtæppe', 'Varmt til afspændingen og kan foldes til en fast pude.', 'Havre · Mørkeblå'],
+    ],
+    lovedIntro: 'Yogaudstyr fra folk tæt på dig, overleveret personligt.',
+    examples: 'Eksempler på, hvad du kan finde',
+    listings: [
+      ['mat', 'Tyk 6 mm måtte', 'God stand', 'Kolding'],
+      ['block', 'To skumblokke', 'Som ny', 'Kolding'],
+      ['cushion', 'Meditationspude', 'God stand', 'Middelfart'],
+      ['clothing', 'Yogatights, str. M', 'Som ny', 'Kolding'],
+      ['book', 'Bog om yoga-anatomi', 'God stand', 'Vejle'],
+      ['wheel', 'Yogahjul', 'Brugt', 'Kolding'],
+    ],
+    lovedEyebrow: 'Genbrug',
+    lovedH2: 'Giv det videre til nogen i nærheden.',
+    lovedAlt: 'Illustration af to personer, der rækker en rullet yogamåtte til hinanden ved siden af en kurv med måtter, blokke og en strop.',
+    lovedTicks: [
+      ['Gratis at sætte til salg.', ''],
+      ['Overlever det personligt,', 'til en session eller et Mat & Meet-sted.'],
+      ['Køberbeskyttelse.', 'Pengene holdes tilbage, indtil varen er hentet, og den er som beskrevet.'],
+      ['Kun yogaudstyr:', 'måtter, rekvisitter, tøj til yoga og yogabøger.'],
+    ],
+    join: { eyebrow: 'Mat & More', heading: 'Vil du have besked, når den åbner?', intro: 'Skriv dig op, så skriver vi, når Mat & More åbner. Ellers intet.' },
+  },
+};
+const c = COPY[lang];
+---
+<Base title={c.title} description={c.description} lang={lang} page="shop">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="rise shop__badge"><span class="eyebrow">{c.eyebrow}</span><span class="soon">{c.soon}</span></p>
+        <h1 class="hero__title rise" style="animation-delay:.06s">{c.h1}</h1>
+        <p class="lead rise" style="animation-delay:.14s">{c.lead}</p>
+        <div class="hero__ctas rise" style="animation-delay:.22s">
+          <a href="#join" class="btn btn--primary">{c.notify}</a>
+        </div>
+        <p class="small hero__note rise" style="animation-delay:.3s">{c.note}</p>
+      </div>
+      <div class="hero__art art shop__hero-art">
+        <img src="/images/kit-shelf.jpg" alt={c.heroAlt} width="1024" height="1024" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--wash" id="shop">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label={c.tabsLabel}>
+        {c.tabs.map((label, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${i}`}
+            aria-controls={`panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >{label}</button>
+        ))}
+      </div>
+
+      <div role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0">
+        <p class="lead panel__intro">{c.oursIntro}</p>
+        <ul class="grid">
+          {c.products.map(([icon, name, desc, variants], i) => (
+            <li class="item">
+              <div class="item__tile" style={`background:${TILE[i % 3]}`}>
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON[icon as keyof typeof ICON]} /></svg>
+                <span class="item__flag">{c.soon}</span>
+              </div>
+              <h3 class="item__name">{name}</h3>
+              <p class="small">{desc}</p>
+              <p class="item__meta">{variants}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden>
+        <p class="lead panel__intro">{c.lovedIntro}</p>
+        <p class="panel__examples">{c.examples}</p>
+        <ul class="grid">
+          {c.listings.map(([icon, title, cond, town], i) => (
+            <li class="item">
+              <div class="item__tile" style={`background:${TILE[i % 3]}`}>
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON[icon as keyof typeof ICON]} /></svg>
+              </div>
+              <h3 class="item__name">{title}</h3>
+              <p class="item__meta">{cond} · {town}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__art art">
+        <img src="/images/preloved.jpg" alt={c.lovedAlt} width="1024" height="1024" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">{c.lovedEyebrow}</p>
+        <h2 class="h2">{c.lovedH2}</h2>
+        <ul class="ticks shop__ticks">
+          {c.lovedTicks.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Join lang={lang} role="news" eyebrow={c.join.eyebrow} heading={c.join.heading} intro={c.join.intro} />
+</Base>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const select = (tab: HTMLButtonElement) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+</script>
+
+<style>
+  .shop__badge { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .shop__hero-art { aspect-ratio: 1; max-width: 520px; justify-self: end; width: 100%; }
+  .shop__ticks { margin-top: 28px; }
+
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--sheet); border: 1px solid var(--line); }
+  .tabs button {
+    min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--muted); font: 600 15px/1 var(--font-body);
+  }
+  .tabs button[aria-selected='true'] { background: var(--plum); color: #fff; }
+  [role='tabpanel']:focus-visible { outline-offset: 8px; }
+  .panel__intro { margin: 28px 0 8px; }
+  .panel__examples { font-size: 13px; font-weight: 600; color: var(--rust); margin-bottom: 8px; }
+
+  .grid { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+  .item { background: var(--sheet); border-radius: 18px; padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .item__tile {
+    position: relative; height: 150px; border-radius: 12px; display: grid; place-items: center;
+    color: #4a3a70; margin-bottom: 8px;
+  }
+  .item__flag {
+    position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
+    background: var(--sheet); color: var(--rust); font-size: 11px; font-weight: 600;
+  }
+  .item__name { font-family: var(--font-body); font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .item .small { font-size: 14px; }
+  .item__meta { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .shop__hero-art { justify-self: stretch; max-width: none; aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .item__tile { height: 110px; }
+  }
+</style>

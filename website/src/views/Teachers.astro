@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import Join from '../components/Join.astro';
+import { PROTOTYPE_URL } from '../site';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const COPY = {
+  en: {
+    title: 'Mat & Meet for yoga teachers',
+    description: 'One schedule for every room you teach in. Mat & Meet is looking for yoga teachers in Kolding for a small pilot.',
+    eyebrow: 'For yoga teachers',
+    h1: 'One schedule for every room you teach in.',
+    lead: 'Teaching in a few places often means a few calendars, a lot of messages and the odd double booking. Mat & Meet keeps your classes, rooms and people together, so you can spend your time teaching.',
+    apply: 'Apply to teach',
+    see: 'See the teacher side',
+    note: 'In the prototype, tap “I’m a teacher” on the first screen.',
+    heroAlt: 'Illustration of a bright, empty yoga studio with mats and blocks laid out in morning light.',
+    featEyebrow: 'In the app',
+    featH2: 'Less admin, more teaching.',
+    features: [
+      ['Today, first', 'The app opens on what’s next: your next class, who’s coming, and any requests waiting for an answer.'],
+      ['Every room, one schedule', 'Two weeks at a glance across all the places you teach, with spots booked and who’s on the waitlist.'],
+      ['Only times that work', 'Rooms that are already booked, your own clashes and your days off can’t be picked. No double bookings to untangle.'],
+      ['When you can teach', 'Tap the hours you’re free over the next four weeks, mark days away, and copy a good week forward.'],
+      ['Check-in and the waitlist', 'Check people in with one tap and message the whole class at once. Add a spot and the first person waiting moves in.'],
+      ['Buddies looking for a teacher', 'Small groups who want a teacher-led session are matched to your free hours. Accept, offer another time, or pass.'],
+    ],
+    addEyebrow: 'Adding a class',
+    addH2: 'Four short steps, one decision at a time.',
+    addLead: 'Pick a class you’ve taught before or a new one, choose a free room and time, set the length, spots, price and level, and publish. Repeat it weekly if you like. The room is held for you the moment you publish.',
+    addSteps: ['What you’re teaching', 'Where and when', 'A few details', 'Review and publish'],
+    pilotEyebrow: 'The pilot in Kolding',
+    pilotH2: 'Your way of teaching, in a space we sort out together.',
+    pilotAlt: 'Illustration of a yoga teacher gently guiding two students resting in child’s pose.',
+    pilotTicks: [
+      ['A room and a regular slot,', 'agreed with you before anything is announced.'],
+      ['Your format.', 'A small group class or a teacher-led session for a few buddies.'],
+      ['A founding-teacher place', 'in the app, and a real say in what we build next.'],
+    ],
+    pilotSmall: 'For now we set up teacher accounts ourselves. Payments and how teachers are paid are still being worked out, and we’ll agree them with you before anything starts.',
+    startEyebrow: 'How it starts',
+    start: [
+      ['A short chat', 'Tell us how you teach, who you teach and when you’re usually free.'],
+      ['Agree the room and the time', 'We talk to the venue in Kolding and set up the bookings with you.'],
+      ['Teach, and tell us what to change', 'We look at who came and who came back, together, before adding more.'],
+    ],
+    join: { heading: 'Teach the first sessions with us.', intro: 'Tell us a little about how you teach. We’ll get back to you for a short chat before the pilot starts in Kolding.' },
+  },
+  da: {
+    title: 'Mat & Meet for yogalærere',
+    description: 'Ét skema til alle de lokaler, du underviser i. Mat & Meet leder efter yogalærere i Kolding til en lille pilot.',
+    eyebrow: 'For yogalærere',
+    h1: 'Ét skema til alle de lokaler, du underviser i.',
+    lead: 'Når man underviser flere steder, ender det tit med flere kalendere, mange beskeder og en enkelt dobbeltbooking. Mat & Meet samler dine hold, lokaler og deltagere, så du kan bruge tiden på at undervise.',
+    apply: 'Søg om at undervise',
+    see: 'Se lærersiden',
+    note: 'I prototypen trykker du på “I’m a teacher” på den første skærm.',
+    heroAlt: 'Illustration af et lyst, tomt yogastudie med måtter og blokke lagt frem i morgenlys.',
+    featEyebrow: 'I appen',
+    featH2: 'Mindre administration, mere undervisning.',
+    features: [
+      ['I dag, først', 'Appen åbner på det, der kommer nu: dit næste hold, hvem der kommer, og eventuelle anmodninger, der venter på svar.'],
+      ['Alle lokaler, ét skema', 'To uger på én gang på tværs af alle de steder, du underviser, med bookede pladser og hvem der står på venteliste.'],
+      ['Kun tider, der virker', 'Lokaler, der allerede er booket, dine egne overlap og dine fridage kan ikke vælges. Ingen dobbeltbookinger at rede ud.'],
+      ['Hvornår du kan undervise', 'Tryk på de timer, du har fri de næste fire uger, marker dage, hvor du er væk, og kopier en god uge frem.'],
+      ['Indtjekning og venteliste', 'Tjek folk ind med ét tryk, og skriv til hele holdet på én gang. Tilføj en plads, så rykker den første på ventelisten ind.'],
+      ['Makkere, der søger en lærer', 'Små grupper, der ønsker en lærerledet session, bliver matchet med dine ledige timer. Sig ja, foreslå et andet tidspunkt, eller sig nej tak.'],
+    ],
+    addEyebrow: 'Opret et hold',
+    addH2: 'Fire korte trin, én beslutning ad gangen.',
+    addLead: 'Vælg et hold, du har undervist før, eller et nyt, vælg et ledigt lokale og tidspunkt, angiv længde, pladser, pris og niveau, og udgiv. Gentag det hver uge, hvis du vil. Lokalet er reserveret til dig, så snart du udgiver.',
+    addSteps: ['Hvad du underviser i', 'Hvor og hvornår', 'Et par detaljer', 'Gennemse og udgiv'],
+    pilotEyebrow: 'Piloten i Kolding',
+    pilotH2: 'Din måde at undervise på, et sted vi finder sammen.',
+    pilotAlt: 'Illustration af en yogalærer, der blidt guider to elever, som hviler i barnets stilling.',
+    pilotTicks: [
+      ['Et lokale og et fast tidspunkt,', 'aftalt med dig, før noget bliver annonceret.'],
+      ['Dit format.', 'Et lille hold eller en lærerledet session for et par makkere.'],
+      ['En plads som stiftende lærer', 'i appen og reel indflydelse på, hvad vi bygger som det næste.'],
+    ],
+    pilotSmall: 'Indtil videre opretter vi selv lærerkonti. Betaling, og hvordan lærere bliver aflønnet, er vi stadig ved at finde ud af, og vi aftaler det med dig, før noget går i gang.',
+    startEyebrow: 'Sådan starter det',
+    start: [
+      ['En kort snak', 'Fortæl os, hvordan du underviser, hvem du underviser, og hvornår du plejer at have tid.'],
+      ['Aftal lokale og tidspunkt', 'Vi taler med stedet i Kolding og sætter bookingerne op sammen med dig.'],
+      ['Undervis, og fortæl os, hvad vi skal ændre', 'Vi ser sammen på, hvem der kom, og hvem der kom igen, før vi tilføjer mere.'],
+    ],
+    join: { heading: 'Undervis de første sessioner med os.', intro: 'Fortæl os lidt om, hvordan du underviser. Vi vender tilbage for en kort snak, før piloten starter i Kolding.' },
+  },
+};
+const c = COPY[lang];
+---
+<Base title={c.title} description={c.description} lang={lang} page="teachers">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow rise">{c.eyebrow}</p>
+        <h1 class="hero__title rise" style="animation-delay:.06s">{c.h1}</h1>
+        <p class="lead rise" style="animation-delay:.14s">{c.lead}</p>
+        <div class="hero__ctas rise" style="animation-delay:.22s">
+          <a href="#join" class="btn btn--primary">{c.apply}</a>
+          <a href={PROTOTYPE_URL} target="_blank" rel="noopener" class="link">{c.see} <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="small hero__note rise" style="animation-delay:.3s">{c.note}</p>
+      </div>
+      <div class="hero__art art">
+        <img src="/images/studio-empty.jpg" alt={c.heroAlt} width="1280" height="720" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--wash">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{c.featEyebrow}</p>
+        <h2 class="h2">{c.featH2}</h2>
+      </div>
+      <ul class="cols">
+        {c.features.map(([title, body]) => (
+          <li>
+            <h3>{title}</h3>
+            <p class="body">{body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap add">
+      <div>
+        <p class="eyebrow">{c.addEyebrow}</p>
+        <h2 class="h2">{c.addH2}</h2>
+        <p class="lead add__lead">{c.addLead}</p>
+      </div>
+      <ol class="add__steps">
+        {c.addSteps.map((s, i) => (
+          <li><span class="num">{String(i + 1).padStart(2, '0')}</span>{s}</li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--wash">
+    <div class="wrap split">
+      <div class="split__art art">
+        <img src="/images/teacher-guiding.jpg" alt={c.pilotAlt} width="1536" height="1024" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">{c.pilotEyebrow}</p>
+        <h2 class="h2">{c.pilotH2}</h2>
+        <ul class="ticks pilot__ticks">
+          {c.pilotTicks.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+        </ul>
+        <p class="small">{c.pilotSmall}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">{c.startEyebrow}</p>
+      <ol class="cols start">
+        {c.start.map(([title, body], i) => (
+          <li>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{title}</h3>
+            <p class="body">{body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Join lang={lang} role="teacher" heading={c.join.heading} intro={c.join.intro} />
+</Base>
+
+<style>
+  .add { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 80px); align-items: center; }
+  .add__lead { margin-top: 20px; }
+  .add__steps { list-style: none; padding: 0; margin: 0; }
+  .add__steps li {
+    display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-top: 1px solid rgb(58 47 74 / 0.15);
+    font-family: var(--font-display); font-size: 1.3rem;
+  }
+  .add__steps li:last-child { border-bottom: 1px solid rgb(58 47 74 / 0.15); }
+  .pilot__ticks { margin-top: 28px; }
+  .start { margin-top: 28px; }
+  @media (max-width: 860px) {
+    .add { grid-template-columns: 1fr; }
+  }
+</style>

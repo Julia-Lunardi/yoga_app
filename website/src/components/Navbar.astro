@@ -1,35 +1,59 @@
 ---
 import Logo from './Logo.astro';
+import { LANGS, UI, path, type Lang, type Page } from '../i18n';
 
-const onHome = Astro.url.pathname === '/';
-const home = (hash: string) => (onHome ? `#${hash}` : `/#${hash}`);
-const links = [
-  { label: 'How it works', href: home('how') },
-  { label: 'Practise together', href: home('together') },
-  { label: 'Pose paths', href: home('paths') },
-  { label: 'For teachers', href: '/teachers' },
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const t = UI[lang];
+const homeHref = path(lang, 'home');
+const links: { label: string; href: string; page?: Page }[] = [
+  { label: t.nav.how, href: page === 'home' ? '#how' : `${homeHref}#how` },
+  { label: t.nav.events, href: path(lang, 'events'), page: 'events' },
+  { label: t.nav.shop, href: path(lang, 'shop'), page: 'shop' },
+  { label: t.nav.teachers, href: path(lang, 'teachers'), page: 'teachers' },
 ];
-const joinHref = Astro.url.pathname.startsWith('/teachers') ? '#join' : home('join');
 ---
 <header class="nav">
   <div class="wrap nav__bar">
-    <a href="/" class="nav__home" aria-label="Mat & Meet, home"><Logo id="nav" /></a>
+    <a href={homeHref} class="nav__home" aria-label={t.home}><Logo id="nav" /></a>
     <nav class="nav__links" aria-label="Main">
       {links.map((l) => (
-        <a href={l.href} aria-current={l.href === Astro.url.pathname ? 'page' : undefined}>{l.label}</a>
+        <a href={l.href} aria-current={l.page === page ? 'page' : undefined}>{l.label}</a>
       ))}
     </nav>
     <div class="nav__end">
-      <a href={joinHref} class="btn btn--ink nav__cta">Join the pilot</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <a href="#join" class="btn btn--ink nav__cta">{t.join}</a>
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t.openMenu}
+        data-open={t.openMenu}
+        data-close={t.closeMenu}
+      >
         <span></span><span></span>
       </button>
+      <nav class="lang" aria-label={t.language}>
+        {LANGS.map((l) => (
+          <a
+            href={path(l.code, page)}
+            hreflang={l.code}
+            lang={l.code}
+            title={l.name}
+            aria-current={l.code === lang ? 'true' : undefined}
+          >{l.label}</a>
+        ))}
+      </nav>
     </div>
   </div>
   <div id="mobile-menu" class="nav__menu" hidden>
     <nav class="wrap" aria-label="Main, mobile">
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
-      <a href={joinHref} class="btn btn--ink">Join the pilot</a>
+      {links.map((l) => <a href={l.href} aria-current={l.page === page ? 'page' : undefined}>{l.label}</a>)}
+      <a href="#join" class="btn btn--primary">{t.join}</a>
     </nav>
   </div>
 </header>
@@ -40,7 +64,7 @@ const joinHref = Astro.url.pathname.startsWith('/teachers') ? '#join' : home('jo
   if (toggle && menu) {
     const set = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.close : toggle.dataset.open) ?? '');
       menu.hidden = !open;
     };
     toggle.addEventListener('click', () => set(menu.hidden));
@@ -59,10 +83,19 @@ const joinHref = Astro.url.pathname.startsWith('/teachers') ? '#join' : home('jo
   .nav__bar { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .nav__home { color: var(--plum); text-decoration: none; }
   .nav__links { display: flex; gap: 28px; }
-  .nav__links a { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav__links a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s; }
   .nav__links a:hover, .nav__links a[aria-current='page'] { color: var(--ink); }
-  .nav__end { display: flex; align-items: center; gap: 8px; }
-  .nav__cta { padding: 13px 18px; }
+  .nav__links a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .nav__end { display: flex; align-items: center; gap: 12px; }
+  .nav__cta { min-height: 42px; padding: 0 18px; font-size: 14px; }
+
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--sheet); }
+  .lang a {
+    display: grid; place-items: center; min-width: 38px; height: 30px; padding: 0 8px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); text-decoration: none;
+  }
+  .lang a:hover { color: var(--ink); }
+  .lang a[aria-current='true'] { background: var(--plum); color: #fff; }
 
   .nav__toggle {
     display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer;
@@ -80,13 +113,15 @@ const joinHref = Astro.url.pathname.startsWith('/teachers') ? '#join' : home('jo
   .nav__menu { border-top: 1px solid var(--line); background: var(--paper); }
   .nav__menu nav { display: flex; flex-direction: column; padding-top: 8px; padding-bottom: 20px; }
   .nav__menu a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 15px; }
-  .nav__menu .btn { margin-top: 18px; justify-content: center; }
+  .nav__menu .btn { margin-top: 18px; }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1060px) {
     .nav__links { display: none; }
-    .nav__toggle { display: block; }
+    .nav__toggle { display: block; order: 1; }
+    .lang { order: 2; }
   }
-  @media (max-width: 480px) {
+  @media (max-width: 560px) {
     .nav__cta { display: none; }
+    .nav__end { gap: 6px; }
   }
 </style>

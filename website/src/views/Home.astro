@@ -1,0 +1,303 @@
+---
+import Base from '../layouts/Base.astro';
+import Join from '../components/Join.astro';
+import { PROTOTYPE_URL } from '../site';
+import { path, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const COPY = {
+  en: {
+    title: 'Mat & Meet: yoga with people near you',
+    description: 'Find people nearby who want to practise yoga when you do, and a space for your session. Starting with a small pilot in Kolding.',
+    eyebrow: 'Starting in Kolding',
+    h1: 'Practise yoga with people near you.',
+    lead: 'Tell us where and when you like to practise. Mat & Meet finds people nearby who want the same, and a space for your session.',
+    tryCta: 'Try the prototype',
+    joinCta: 'Join the pilot',
+    note: 'A small pilot for people who practise, and the teachers who lead them.',
+    heroAlt: 'Illustration of a woman sitting cross-legged on a mat in warm afternoon light.',
+    how: { eyebrow: 'How it works', h2: 'Four small steps to your mat.', step: 'Step' },
+    steps: [
+      ['Choose your places', 'Pick up to three places where you like to practise. We only match you with people who chose at least one of the same.'],
+      ['Add the times you’re free', 'The weekly times that usually work for you. It’s only a starting point: you confirm every session yourself.'],
+      ['Choose how you’d like to practise', 'On your own, with one buddy, or with a few. Led by a teacher, or following a guided step from the app.'],
+      ['Say hello, then meet on the mat', 'Chat to agree the details. When everyone has said yes, the space is booked and your places are saved. Just bring your mat.'],
+    ],
+    aside: 'Just want a class? Choose a place, a class and a time, and your place is saved. Bring your mat, and we’ll see you there.',
+    together: {
+      eyebrow: 'Practise together', h2: 'People to share the practice with.',
+      lead: 'Before you meet, you see a short profile: how long they’ve practised, what they’d like to work on, the languages they speak and the times you share.',
+      alt: 'Illustration of three friends practising warrior pose together in a bright loft.',
+      ticks: [
+        ['One buddy, or a few.', 'Invite up to three people to the same session, or ask to join an open group.'],
+        ['It goes ahead at the first yes.', 'Others can still join until it starts.'],
+        ['No messages out of the blue.', 'A chat only opens once someone suggests a session.'],
+        ['Block and report', 'are always one tap away.'],
+      ],
+    },
+    paths: {
+      eyebrow: 'Pose paths', h2: 'A pose to work toward, one step at a time.',
+      lead: 'Choose a pose you’d love to reach and follow a path of small steps. Before you move on, there’s a short check: can you hold this step comfortably for a little while?',
+      chips: ['Crow', 'Wheel', 'Handstand', 'Front splits', 'Headstand'],
+      chipsLabel: 'Paths in the app',
+      alt: 'Illustration of a woman on her mat looking up at a tangle of yoga pose sketches, with a dotted path leading to her.',
+      ticks: [
+        ['Safety first.', 'A few honest health questions come before each path. If it isn’t right for you now, we’ll say so.'],
+        ['Estimates, not promises.', 'The timeline is a guess. You move on when you’re ready, not when the calendar says.'],
+        ['Some steps need a teacher.', 'The last headstand step is signed off in person.'],
+      ],
+      sources: 'Paths are drafted from published sources and are being reviewed by teachers.',
+    },
+    proto: {
+      eyebrow: 'Have a look around', h2: 'The app, before it’s an app.',
+      text: 'Right now Mat & Meet is a clickable prototype. Create an account (any details work), choose your places and times, and see how it feels. The people, places and dates inside are made up while we build the rest with our first testers.',
+      cta: 'Open the prototype', tryHead: 'Things to try',
+      tryList: ['Book a class in Kolding', 'Find a buddy: Sofie has a request waiting for you', 'Check in on your Crow path', 'Tap “I’m a teacher” to see the teacher side'],
+    },
+    teach: {
+      eyebrow: 'For yoga teachers', h2: 'Teach in more than one place? One schedule for all of it.',
+      lead: 'Your classes in every room, in one calendar. Add a class in four short steps, set the hours you can teach, and see who’s coming. Busy rooms and clashes simply can’t be picked.',
+      cta: 'How it works for teachers',
+      alt: 'Illustration of a yoga teacher gently guiding two students resting in child’s pose.',
+    },
+    kolding: {
+      eyebrow: 'Where we’re starting', h2: 'Kolding first.',
+      lead: 'We’re starting small, in one town, so we can get it right with the people who actually use it. When it works in Kolding, we’ll bring it to more towns and cities in Denmark.',
+      laterPre: 'Coming later: ', laterLink: 'Mat & More', laterPost: ', with props from us and pre-loved yoga gear from people nearby.',
+      whoEyebrow: 'Who we are',
+      who: 'We’re building Mat & Meet in Denmark, and we’d love to build it with you. Tell us what would make it easier for you to get on the mat.',
+    },
+    join: { heading: 'Be one of the first on the mat.', intro: 'Tell us a little about yourself and we’ll write before the first sessions in Kolding.' },
+  },
+  da: {
+    title: 'Mat & Meet: yoga sammen med folk tæt på dig',
+    description: 'Find folk i nærheden, der vil dyrke yoga, når du vil, og et sted til jeres session. Vi starter med en lille pilot i Kolding.',
+    eyebrow: 'Vi starter i Kolding',
+    h1: 'Dyrk yoga med folk tæt på dig.',
+    lead: 'Fortæl os, hvor og hvornår du kan lide at dyrke yoga. Mat & Meet finder folk i nærheden, der vil det samme, og et sted til jeres session.',
+    tryCta: 'Prøv prototypen',
+    joinCta: 'Vær med i piloten',
+    note: 'En lille pilot for dem, der dyrker yoga, og de lærere, der leder dem.',
+    heroAlt: 'Illustration af en kvinde, der sidder med krydsede ben på en måtte i varmt eftermiddagslys.',
+    how: { eyebrow: 'Sådan virker det', h2: 'Fire små skridt til måtten.', step: 'Trin' },
+    steps: [
+      ['Vælg dine steder', 'Vælg op til tre steder, hvor du kan lide at dyrke yoga. Vi matcher dig kun med folk, der har valgt mindst ét af de samme.'],
+      ['Tilføj de tider, du har fri', 'De ugentlige tider, der normalt passer dig. Det er kun et udgangspunkt: du bekræfter selv hver session.'],
+      ['Vælg, hvordan du vil dyrke yoga', 'Alene, med en makker eller med et par stykker. Ledet af en lærer eller efter et guidet trin i appen.'],
+      ['Sig hej, og mød op på måtten', 'Skriv sammen og aftal detaljerne. Når alle har sagt ja, er stedet booket, og jeres pladser er sikret. Tag bare din egen måtte med.'],
+    ],
+    aside: 'Vil du bare tage en time? Vælg et sted, en time og et tidspunkt, så er din plads sikret. Tag din måtte med, så ses vi.',
+    together: {
+      eyebrow: 'Yoga sammen', h2: 'Nogen at dele din yoga med.',
+      lead: 'Før I mødes, ser du en kort profil: hvor længe de har dyrket yoga, hvad de gerne vil arbejde med, hvilke sprog de taler, og hvilke tider I har til fælles.',
+      alt: 'Illustration af tre venner, der laver krigerstilling sammen i et lyst loftsrum.',
+      ticks: [
+        ['En makker eller et par stykker.', 'Inviter op til tre til den samme session, eller spørg, om du må være med i en åben gruppe.'],
+        ['Den bliver til ved første ja.', 'Andre kan stadig komme med, indtil den starter.'],
+        ['Ingen beskeder ud af det blå.', 'En chat åbner først, når nogen foreslår en session.'],
+        ['Bloker og anmeld', 'er altid kun ét tryk væk.'],
+      ],
+    },
+    paths: {
+      eyebrow: 'Stillingsforløb', h2: 'En stilling at arbejde hen imod, ét trin ad gangen.',
+      lead: 'Vælg en stilling, du gerne vil nå, og følg et forløb af små trin. Før du går videre, er der et kort tjek: kan du holde dette trin roligt et lille stykke tid?',
+      chips: ['Kragen', 'Hjulet', 'Håndstand', 'Spagat', 'Hovedstand'],
+      chipsLabel: 'Forløb i appen',
+      alt: 'Illustration af en kvinde på sin måtte, der kigger op på et virvar af skitser af yogastillinger, med en prikket sti, der fører hen til hende.',
+      ticks: [
+        ['Sikkerhed først.', 'Et par ærlige spørgsmål om dit helbred kommer før hvert forløb. Hvis det ikke passer til dig lige nu, siger vi det.'],
+        ['Skøn, ikke løfter.', 'Tidslinjen er et gæt. Du går videre, når du er klar, ikke når kalenderen siger det.'],
+        ['Nogle trin kræver en lærer.', 'Det sidste trin i hovedstand bliver godkendt af en lærer, når I er sammen.'],
+      ],
+      sources: 'Forløbene er skrevet ud fra publicerede kilder og bliver gennemgået af yogalærere.',
+    },
+    proto: {
+      eyebrow: 'Kig dig omkring', h2: 'Appen, før den er en app.',
+      text: 'Lige nu er Mat & Meet en prototype, du kan klikke rundt i. Opret en konto (alle oplysninger virker), vælg dine steder og tider, og mærk, hvordan det føles. Personer, steder og datoer i den er opdigtede, mens vi bygger resten sammen med vores første testere. Prototypen er på engelsk.',
+      cta: 'Åbn prototypen', tryHead: 'Ting, du kan prøve',
+      tryList: ['Book en time i Kolding', 'Find en makker: Sofie har en anmodning, der venter på dig', 'Tjek ind på dit forløb mod Kragen', 'Tryk på “I’m a teacher” for at se lærersiden'],
+    },
+    teach: {
+      eyebrow: 'For yogalærere', h2: 'Underviser du flere steder? Ét skema til det hele.',
+      lead: 'Dine hold i alle lokaler, i én kalender. Opret et hold i fire korte trin, angiv de timer, du kan undervise, og se, hvem der kommer. Optagede lokaler og dobbeltbookinger kan slet ikke vælges.',
+      cta: 'Sådan virker det for lærere',
+      alt: 'Illustration af en yogalærer, der blidt guider to elever, som hviler i barnets stilling.',
+    },
+    kolding: {
+      eyebrow: 'Her starter vi', h2: 'Kolding først.',
+      lead: 'Vi starter i det små, i én by, så vi kan gøre det rigtigt sammen med dem, der rent faktisk bruger det. Når det virker i Kolding, tager vi det med til flere byer i Danmark.',
+      laterPre: 'Senere: ', laterLink: 'Mat & More', laterPost: ', med rekvisitter fra os og brugt yogaudstyr fra folk i nærheden.',
+      whoEyebrow: 'Hvem vi er',
+      who: 'Vi bygger Mat & Meet i Danmark, og vi vil rigtig gerne bygge det sammen med dig. Fortæl os, hvad der ville gøre det lettere for dig at komme på måtten.',
+    },
+    join: { heading: 'Vær blandt de første på måtten.', intro: 'Fortæl os lidt om dig selv, så skriver vi, inden de første sessioner i Kolding.' },
+  },
+};
+const c = COPY[lang];
+---
+<Base title={c.title} description={c.description} lang={lang} page="home">
+  <section class="hero">
+    <div class="wrap hero__grid home-hero">
+      <div>
+        <p class="eyebrow rise">{c.eyebrow}</p>
+        <h1 class="hero__title home-hero__title rise" style="animation-delay:.06s">{c.h1}</h1>
+        <p class="lead rise" style="animation-delay:.14s">{c.lead}</p>
+        <div class="hero__ctas rise" style="animation-delay:.22s">
+          <a href={PROTOTYPE_URL} target="_blank" rel="noopener" class="btn btn--primary">{c.tryCta} <span aria-hidden="true">↗</span></a>
+          <a href="#join" class="link">{c.joinCta}</a>
+        </div>
+        <p class="small hero__note rise" style="animation-delay:.3s">{c.note}</p>
+      </div>
+      <div class="hero__art home-hero__art art">
+        <img src="/images/hero-seated.jpg" alt={c.heroAlt} width="864" height="1152" />
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{c.how.eyebrow}</p>
+        <h2 class="h2">{c.how.h2}</h2>
+      </div>
+      <ol class="steps">
+        {c.steps.map(([title, body], i) => (
+          <li class="step">
+            <span class="num">{c.how.step} {i + 1}</span>
+            <h3 class="step__title">{title}</h3>
+            <p class="body">{body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="small steps__aside">{c.aside}</p>
+    </div>
+  </section>
+
+  <section id="together" class="section section--wash">
+    <div class="wrap split">
+      <div class="split__art art">
+        <img src="/images/friends-loft.jpg" alt={c.together.alt} width="1280" height="720" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">{c.together.eyebrow}</p>
+        <h2 class="h2">{c.together.h2}</h2>
+        <p class="lead split__lead">{c.together.lead}</p>
+        <ul class="ticks">
+          {c.together.ticks.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="paths" class="section">
+    <div class="wrap split split--flip">
+      <div>
+        <p class="eyebrow">{c.paths.eyebrow}</p>
+        <h2 class="h2">{c.paths.h2}</h2>
+        <p class="lead split__lead">{c.paths.lead}</p>
+        <ul class="chips" aria-label={c.paths.chipsLabel}>
+          {c.paths.chips.map((p) => <li>{p}</li>)}
+        </ul>
+        <ul class="ticks">
+          {c.paths.ticks.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+        </ul>
+        <p class="small">{c.paths.sources}</p>
+      </div>
+      <div class="split__art art paths__art">
+        <img src="/images/problem-next-step.jpg" alt={c.paths.alt} width="1024" height="1024" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section id="prototype" class="section section--ink">
+    <div class="wrap proto">
+      <div>
+        <p class="eyebrow">{c.proto.eyebrow}</p>
+        <h2 class="h2">{c.proto.h2}</h2>
+        <p class="proto__text">{c.proto.text}</p>
+        <a href={PROTOTYPE_URL} target="_blank" rel="noopener" class="btn btn--paper">{c.proto.cta} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="proto__try">
+        <p class="proto__head">{c.proto.tryHead}</p>
+        <ol>
+          {c.proto.tryList.map((t) => <li>{t}</li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__art art">
+        <img src="/images/teacher-guiding.jpg" alt={c.teach.alt} width="1536" height="1024" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">{c.teach.eyebrow}</p>
+        <h2 class="h2">{c.teach.h2}</h2>
+        <p class="lead split__lead">{c.teach.lead}</p>
+        <a href={path(lang, 'teachers')} class="btn btn--ink">{c.teach.cta} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kolding" class="section section--wash">
+    <div class="wrap kolding">
+      <div>
+        <p class="eyebrow">{c.kolding.eyebrow}</p>
+        <h2 class="h2">{c.kolding.h2}</h2>
+        <p class="lead split__lead">{c.kolding.lead}</p>
+        <p class="small kolding__later">
+          {c.kolding.laterPre}<a href={path(lang, 'shop')}>{c.kolding.laterLink}</a>{c.kolding.laterPost}
+        </p>
+      </div>
+      <div class="kolding__who">
+        <p class="eyebrow">{c.kolding.whoEyebrow}</p>
+        <p class="kolding__names">Chandana &amp; Julia</p>
+        <p class="body">{c.kolding.who}</p>
+      </div>
+    </div>
+  </section>
+
+  <Join lang={lang} heading={c.join.heading} intro={c.join.intro} />
+</Base>
+
+<style>
+  .home-hero { grid-template-columns: 1.05fr 0.95fr; }
+  .home-hero__title { font-size: clamp(2.6rem, 6.4vw, 4.4rem); line-height: 1.02; }
+  .home-hero__art { aspect-ratio: 3 / 4; max-height: 640px; justify-self: end; width: 100%; max-width: 480px; }
+
+  .steps { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .step { border-top: 1px solid rgb(58 47 74 / 0.2); padding-top: 22px; }
+  .step__title { font-size: 1.3rem; margin: 12px 0 10px; }
+  .steps__aside { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+  .paths__art { aspect-ratio: 1; }
+  .chips { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 7px 14px; border: 1px solid rgb(58 47 74 / 0.2); border-radius: 999px; font-size: 13px; font-weight: 600; }
+
+  .proto { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 80px); }
+  .proto__text { margin: 22px 0 34px; max-width: 54ch; font-size: 15px; line-height: 1.75; color: rgb(255 251 248 / 0.88); }
+  .proto__try { border-top: 1px solid rgb(255 251 248 / 0.2); padding-top: 26px; }
+  .proto__head { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255 251 248 / 0.7); }
+  .proto__try ol { margin: 18px 0 0; padding-left: 20px; display: grid; gap: 14px; font-family: var(--font-display); font-size: 1.15rem; }
+  .proto__try li::marker { color: var(--peach); font-size: .9em; }
+
+  .kolding { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 80px); }
+  .kolding__later { padding-top: 18px; border-top: 1px solid rgb(58 47 74 / 0.15); max-width: 52ch; }
+  .kolding__later a { color: var(--plum); font-weight: 600; }
+  .kolding__who { border-top: 1px solid rgb(58 47 74 / 0.2); padding-top: 24px; align-self: start; }
+  .kolding__names { font-family: var(--font-display); font-size: 1.6rem; margin: 12px 0 10px; }
+
+  @media (max-width: 960px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 860px) {
+    .home-hero, .proto, .kolding { grid-template-columns: 1fr; }
+    .home-hero__art { justify-self: stretch; max-width: none; aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>

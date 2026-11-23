@@ -1,35 +1,43 @@
 ---
 import Logo from './Logo.astro';
 import { PROTOTYPE_URL } from '../site';
+import { UI, path, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = UI[lang];
+const home = path(lang, 'home');
+const teachers = path(lang, 'teachers');
 ---
 <footer class="foot">
   <div class="wrap">
     <div class="foot__grid">
       <div>
-        <a href="/" class="foot__home"><Logo id="foot" size={40} /></a>
-        <p class="foot__tag">Yoga tæt på dig.</p>
-        <p class="small">Yoga close to you. Starting in Kolding.</p>
+        <a href={home} class="foot__home" aria-label={t.home}><Logo id="foot" size={40} /></a>
+        <p class="small foot__line">{t.foot.line}</p>
       </div>
       <div>
-        <p class="foot__head">Practise</p>
+        <p class="foot__head">{t.foot.practise}</p>
         <ul>
-          <li><a href="/#how">How it works</a></li>
-          <li><a href="/#together">Practise together</a></li>
-          <li><a href="/#paths">Pose paths</a></li>
-          <li><a href={PROTOTYPE_URL} target="_blank" rel="noopener">Try the prototype</a></li>
+          <li><a href={`${home}#how`}>{t.nav.how}</a></li>
+          <li><a href={path(lang, 'events')}>{t.nav.events}</a></li>
+          <li><a href={path(lang, 'shop')}>{t.nav.shop}</a></li>
+          <li><a href={PROTOTYPE_URL} target="_blank" rel="noopener">{t.foot.prototype}</a></li>
         </ul>
       </div>
       <div>
-        <p class="foot__head">Teach</p>
+        <p class="foot__head">{t.foot.teach}</p>
         <ul>
-          <li><a href="/teachers">For yoga teachers</a></li>
-          <li><a href="/teachers#join">Apply to teach</a></li>
+          <li><a href={teachers}>{t.foot.forTeachers}</a></li>
+          <li><a href={`${teachers}#join`}>{t.foot.apply}</a></li>
         </ul>
       </div>
     </div>
     <div class="foot__base">
-      <p>© 2026 Mat &amp; Meet. Made in Denmark by Chandana &amp; Julia.</p>
-      <p>The app is a prototype in development.</p>
+      <p>{t.foot.made}</p>
+      <p>{t.foot.status}</p>
     </div>
   </div>
 </footer>
@@ -38,9 +46,8 @@ import { PROTOTYPE_URL } from '../site';
   .foot { background: var(--wash); border-top: 1px solid var(--line); }
   .foot__grid { display: grid; grid-template-columns: 5fr 3fr 3fr; gap: 48px; padding: 72px 0 56px; }
   .foot__home { color: var(--ink); text-decoration: none; }
-  .foot__tag { font-family: var(--font-display); font-weight: 300; font-style: italic; font-size: 26px; margin-top: 20px; }
-  .foot .small { margin-top: 6px; }
-  .foot__head { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .foot__line { margin-top: 16px; max-width: 32ch; }
+  .foot__head { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
   .foot ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
   .foot ul a { font-size: 14px; color: var(--muted); text-decoration: none; }
   .foot ul a:hover { color: var(--ink); }

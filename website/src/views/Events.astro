@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import Join from '../components/Join.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const COPY = {
+  en: {
+    title: 'Events | Mat & Meet',
+    description: 'Yoga classes, workshops and open practices around Kolding, gathered in one place. The calendar opens with the Mat & Meet pilot.',
+    eyebrow: 'Events',
+    h1: 'What’s on near you, in one place.',
+    lead: 'Classes, workshops and open practices from teachers and studios around Kolding, with the teacher, the place and the time gathered together.',
+    soon: 'The calendar opens with the pilot',
+    updates: 'Get event updates',
+    host: 'Host an event',
+    heroAlt: 'Illustration of a small group practising yoga on mats under a tree in a park at golden hour.',
+    kindsEyebrow: 'What you’ll find',
+    kindsH2: 'Three ways to practise with others.',
+    kinds: [
+      ['Classes', 'Small groups with teachers near you, at times that fit around work and family.'],
+      ['Workshops', 'Longer sessions on one pose, one theme or one practice, for when you want to go deeper.'],
+      ['Open practices', 'Gatherings in parks, studios and community rooms, where the local yoga scene meets.'],
+    ],
+    howEyebrow: 'How it will work',
+    howH2: 'Find it, save your place, bring your mat.',
+    howAlt: 'Illustration of three friends practising warrior pose together in a bright loft.',
+    howTicks: [
+      ['Everything you need to decide.', 'The teacher, the place, the level and how many places are left.'],
+      ['Save your place in the app.', 'Bring your own mat and come as you are.'],
+      ['Come alone, or with others.', 'Invite the buddies you practise with to the same event.'],
+    ],
+    hostEyebrow: 'Hosting something?',
+    hostH2: 'Teach a workshop or run an open practice?',
+    hostBody: 'If you teach or host yoga in or around Kolding, we’d love to put it on the calendar when it opens. Tell us what you have in mind.',
+    hostCta: 'Tell us about your event',
+    join: { eyebrow: 'Event updates', heading: 'Hear about the first events.', intro: 'Leave your details and we’ll write when the calendar opens in Kolding.' },
+  },
+  da: {
+    title: 'Events | Mat & Meet',
+    description: 'Yogahold, workshops og åben yoga omkring Kolding, samlet ét sted. Kalenderen åbner sammen med Mat & Meet-piloten.',
+    eyebrow: 'Events',
+    h1: 'Det, der sker tæt på dig, samlet ét sted.',
+    lead: 'Hold, workshops og åben yoga fra lærere og studier omkring Kolding, med læreren, stedet og tidspunktet samlet.',
+    soon: 'Kalenderen åbner sammen med piloten',
+    updates: 'Få besked om events',
+    host: 'Afhold et event',
+    heroAlt: 'Illustration af en lille gruppe, der dyrker yoga på måtter under et træ i en park i det gyldne aftenlys.',
+    kindsEyebrow: 'Det finder du',
+    kindsH2: 'Tre måder at dyrke yoga sammen med andre.',
+    kinds: [
+      ['Hold', 'Små hold med lærere tæt på dig, på tidspunkter der passer med arbejde og familie.'],
+      ['Workshops', 'Længere sessioner om én stilling, ét tema eller én praksis, når du vil gå mere i dybden.'],
+      ['Åben yoga', 'Fællesskab i parker, studier og fælleslokaler, hvor det lokale yogamiljø mødes.'],
+    ],
+    howEyebrow: 'Sådan kommer det til at virke',
+    howH2: 'Find det, sikr din plads, tag din måtte med.',
+    howAlt: 'Illustration af tre venner, der laver krigerstilling sammen i et lyst loftsrum.',
+    howTicks: [
+      ['Alt, du skal bruge for at beslutte dig.', 'Læreren, stedet, niveauet og hvor mange pladser der er tilbage.'],
+      ['Sikr din plads i appen.', 'Tag din egen måtte med, og kom som du er.'],
+      ['Kom alene eller sammen med andre.', 'Inviter de makkere, du dyrker yoga med, til det samme event.'],
+    ],
+    hostEyebrow: 'Står du for noget?',
+    hostH2: 'Underviser du en workshop eller holder åben yoga?',
+    hostBody: 'Hvis du underviser eller arrangerer yoga i eller omkring Kolding, vil vi rigtig gerne sætte det i kalenderen, når den åbner. Fortæl os, hvad du har i tankerne.',
+    hostCta: 'Fortæl os om dit event',
+    join: { eyebrow: 'Nyt om events', heading: 'Hør om de første events.', intro: 'Skriv dig op, så skriver vi, når kalenderen åbner i Kolding.' },
+  },
+};
+const c = COPY[lang];
+---
+<Base title={c.title} description={c.description} lang={lang} page="events">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow rise">{c.eyebrow}</p>
+        <h1 class="hero__title rise" style="animation-delay:.06s">{c.h1}</h1>
+        <p class="lead rise" style="animation-delay:.14s">{c.lead}</p>
+        <p class="rise ev__soon" style="animation-delay:.18s"><span class="soon">{c.soon}</span></p>
+        <div class="hero__ctas rise" style="animation-delay:.22s">
+          <a href="#join" class="btn btn--primary">{c.updates}</a>
+          <a href="#host" class="link">{c.host}</a>
+        </div>
+      </div>
+      <div class="hero__art art">
+        <img src="/images/park-group.jpg" alt={c.heroAlt} width="1024" height="1024" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--wash">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{c.kindsEyebrow}</p>
+        <h2 class="h2">{c.kindsH2}</h2>
+      </div>
+      <ul class="cols">
+        {c.kinds.map(([title, body]) => (
+          <li>
+            <h3>{title}</h3>
+            <p class="body">{body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split__art art">
+        <img src="/images/friends-loft.jpg" alt={c.howAlt} width="1280" height="720" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">{c.howEyebrow}</p>
+        <h2 class="h2">{c.howH2}</h2>
+        <ul class="ticks ev__ticks">
+          {c.howTicks.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="host" class="section section--ink">
+    <div class="wrap ev__host">
+      <div>
+        <p class="eyebrow">{c.hostEyebrow}</p>
+        <h2 class="h2">{c.hostH2}</h2>
+      </div>
+      <div>
+        <p class="ev__host-body">{c.hostBody}</p>
+        <a href="#join" class="btn btn--paper">{c.hostCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <Join lang={lang} role="news" eyebrow={c.join.eyebrow} heading={c.join.heading} intro={c.join.intro} />
+</Base>
+
+<style>
+  .ev__soon { margin-top: 24px; }
+  .ev__ticks { margin-top: 28px; }
+  .ev__host { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: end; }
+  .ev__host-body { margin-bottom: 28px; max-width: 52ch; font-size: 16px; line-height: 1.75; color: rgb(255 251 248 / 0.88); }
+  @media (max-width: 860px) {
+    .ev__host { grid-template-columns: 1fr; }
+  }
+</style>

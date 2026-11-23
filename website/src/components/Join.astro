@@ -1,66 +1,145 @@
 ---
+import type { Lang } from '../i18n';
+import { SIGNUP_URL } from '../site';
+
+type Role = 'practise' | 'teacher' | 'venue' | 'news';
 interface Props {
-  role?: 'practise' | 'teacher' | 'venue';
+  lang: Lang;
+  role?: Role;
+  eyebrow?: string;
   heading: string;
   intro: string;
 }
-const { role = 'practise', heading, intro } = Astro.props;
-const roles = [
-  { value: 'practise', label: 'I’d like to practise' },
-  { value: 'teacher', label: 'I teach yoga' },
-  { value: 'venue', label: 'I have a room to offer' },
-];
+const COPY = {
+  en: {
+    eyebrow: 'Join the pilot',
+    roles: {
+      practise: 'I’d like to practise',
+      teacher: 'I teach yoga',
+      venue: 'I have a space to offer',
+      news: 'Just keep me posted',
+    },
+    notes: [
+      ['Practising:', 'you get the app early and a place in the first sessions.'],
+      ['Teaching:', 'we agree the room, the time and the format with you first.'],
+      ['A space:', 'we’re looking for a calm indoor space in Kolding for small groups.'],
+    ],
+    name: 'Your name', namePh: 'First name is fine',
+    email: 'Email', emailPh: 'you@example.com',
+    role: 'I’m joining because',
+    city: 'Where do you live?', cityPh: 'Kolding, or nearby',
+    message: 'Anything you’d like us to know?',
+    messagePh: 'How long you’ve practised, the times that suit you, or what you teach.',
+    optional: '(optional)',
+    submit: 'Count me in',
+    fine: 'No payment, no commitment. We only use your details to write to you about the pilot.',
+    error: 'Please add your name and an email we can reach you at.',
+    sending: 'Sending…',
+    failed: 'That didn’t go through. Please check your connection and try again in a moment.',
+    trap: 'Leave this field empty',
+    thanks: 'Thank you',
+    doneTitle: 'Lovely to hear from you',
+    doneBody: 'We’ll write before the first sessions in Kolding, with dates and what’s involved. Nothing else in the meantime.',
+    preview: 'Preview build: this form isn’t connected yet, so nothing was sent.',
+  },
+  da: {
+    eyebrow: 'Vær med i piloten',
+    roles: {
+      practise: 'Jeg vil gerne dyrke yoga',
+      teacher: 'Jeg underviser i yoga',
+      venue: 'Jeg har et lokale at tilbyde',
+      news: 'Hold mig bare opdateret',
+    },
+    notes: [
+      ['Yoga:', 'du får appen tidligt og en plads til de første sessioner.'],
+      ['Undervisning:', 'vi aftaler lokale, tidspunkt og format med dig først.'],
+      ['Et lokale:', 'vi leder efter et roligt indendørs lokale i Kolding til små hold.'],
+    ],
+    name: 'Dit navn', namePh: 'Fornavn er fint',
+    email: 'E-mail', emailPh: 'dig@eksempel.dk',
+    role: 'Jeg er med, fordi',
+    city: 'Hvor bor du?', cityPh: 'Kolding eller omegn',
+    message: 'Er der noget, du gerne vil fortælle os?',
+    messagePh: 'Hvor længe du har dyrket yoga, hvilke tider der passer dig, eller hvad du underviser i.',
+    optional: '(valgfrit)',
+    submit: 'Skriv mig op',
+    fine: 'Ingen betaling, ingen forpligtelser. Vi bruger kun dine oplysninger til at skrive til dig om piloten.',
+    error: 'Skriv venligst dit navn og en e-mail, vi kan skrive til.',
+    sending: 'Sender…',
+    failed: 'Det gik ikke igennem. Tjek din forbindelse, og prøv igen om lidt.',
+    trap: 'Lad dette felt være tomt',
+    thanks: 'Tak',
+    doneTitle: 'Dejligt at høre fra dig',
+    doneBody: 'Vi skriver, inden de første sessioner i Kolding, med datoer og hvad det indebærer. Ellers hører du ikke fra os.',
+    preview: 'Prøveversion: formularen er ikke koblet til endnu, så intet blev sendt.',
+  },
+};
+const { lang, role = 'practise', eyebrow, heading, intro } = Astro.props;
+const c = COPY[lang];
+const roles = (Object.keys(c.roles) as Role[]).map((value) => ({ value, label: c.roles[value] }));
 ---
 <section id="join" class="section section--wash join">
   <div class="wrap join__grid">
     <div>
-      <p class="eyebrow">Join the pilot</p>
+      <p class="eyebrow">{eyebrow ?? c.eyebrow}</p>
       <h2 class="h2">{heading}</h2>
       <p class="lead join__intro">{intro}</p>
       <ul class="join__notes small">
-        <li><strong>Practising:</strong> you get the app early and a place in the first sessions.</li>
-        <li><strong>Teaching:</strong> we agree the room, the time and the format with you first.</li>
-        <li><strong>A room:</strong> we’re looking for a calm indoor space in Kolding for small groups.</li>
+        {c.notes.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
       </ul>
     </div>
 
     <div class="join__card">
-      <form class="join__form" novalidate>
+      <form
+        class="join__form"
+        novalidate
+        data-url={SIGNUP_URL}
+        data-lang={lang}
+        data-page={Astro.url.pathname}
+        data-error={c.error}
+        data-failed={c.failed}
+        data-sending={c.sending}
+      >
+        <label aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+
+          <span>{c.trap}</span>
+          <input name="website" type="text" tabindex="-1" autocomplete="off" />
+        </label>
         <div class="join__row">
           <label>
-            <span>Your name</span>
-            <input name="name" type="text" autocomplete="name" placeholder="First name is fine" required />
+            <span>{c.name}</span>
+            <input name="name" type="text" autocomplete="name" placeholder={c.namePh} required />
           </label>
           <label>
-            <span>Email</span>
-            <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <span>{c.email}</span>
+            <input name="email" type="email" autocomplete="email" placeholder={c.emailPh} required />
           </label>
         </div>
         <label>
-          <span>I’m joining because</span>
+          <span>{c.role}</span>
           <select name="role">
             {roles.map((r) => <option value={r.value} selected={r.value === role}>{r.label}</option>)}
           </select>
         </label>
         <label>
-          <span>Where do you live? <em>(optional)</em></span>
-          <input name="city" type="text" placeholder="Kolding, or nearby" />
+          <span>{c.city} <em>{c.optional}</em></span>
+          <input name="city" type="text" placeholder={c.cityPh} />
         </label>
         <label>
-          <span>Anything you’d like us to know? <em>(optional)</em></span>
-          <textarea name="message" rows="3" placeholder="How long you’ve practised, the times that suit you, or what you teach."></textarea>
+          <span>{c.message} <em>{c.optional}</em></span>
+          <textarea name="message" rows="3" placeholder={c.messagePh}></textarea>
         </label>
         <p class="join__error" role="alert" hidden></p>
         <div class="join__actions">
-          <button type="submit" class="btn btn--primary">Count me in</button>
-          <p class="small">No payment, no commitment. We only use your details to write to you about the pilot.</p>
+          <button type="submit" class="btn btn--primary">{c.submit}</button>
+          <p class="small">{c.fine}</p>
         </div>
       </form>
       <div class="join__done" hidden>
-        <p class="eyebrow">Thank you</p>
-        <h3 class="join__done-title">Lovely to hear from you<span class="join__done-name"></span>.</h3>
-        <p class="body">We’ll write before the first sessions in Kolding, with dates and what’s involved. Nothing else in the meantime.</p>
-        <p class="join__preview small">Preview build: this form isn’t connected yet, so nothing was sent.</p>
+        <p class="eyebrow">{c.thanks}</p>
+        <h3 class="join__done-title">{c.doneTitle}<span class="join__done-name"></span>.</h3>
+        <p class="body">{c.doneBody}</p>
+        {!SIGNUP_URL && <p class="join__preview small">{c.preview}</p>}
       </div>
     </div>
   </div>
@@ -70,17 +149,40 @@ const roles = [
   document.querySelectorAll<HTMLFormElement>('.join__form').forEach((form) => {
     const card = form.closest('.join__card')!;
     const error = form.querySelector<HTMLElement>('.join__error')!;
-    form.addEventListener('submit', (e) => {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.textContent ?? '';
+    const { url, lang, page, sending } = form.dataset;
+    const fail = (msg?: string) => {
+      error.textContent = msg ?? '';
+      error.hidden = false;
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = new FormData(form);
       const name = String(data.get('name') ?? '').trim();
       const email = String(data.get('email') ?? '').trim();
-      if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-        error.textContent = 'Please add your name and an email we can reach you at.';
-        error.hidden = false;
-        return;
-      }
+      if (!name || !/^\S+@\S+\.\S+$/.test(email)) return fail(form.dataset.error);
       error.hidden = true;
+
+      if (url) {
+        button.disabled = true;
+        button.textContent = sending ?? label;
+        try {
+          const body = new URLSearchParams();
+          data.forEach((v, k) => body.append(k, String(v)));
+          body.append('lang', lang ?? '');
+          body.append('page', page ?? '');
+          const res = await fetch(url, { method: 'POST', body });
+          const out = await res.json();
+          if (!out.ok) throw new Error(out.error);
+        } catch {
+          button.disabled = false;
+          button.textContent = label;
+          return fail(form.dataset.failed);
+        }
+      }
+
       card.querySelector('.join__done-name')!.textContent = `, ${name.split(' ')[0]}`;
       form.hidden = true;
       card.querySelector<HTMLElement>('.join__done')!.hidden = false;
@@ -95,6 +197,7 @@ const roles = [
   .join__notes strong { color: var(--ink); font-weight: 600; }
   .join__card { background: var(--sheet); border: 1px solid rgb(58 47 74 / 0.15); padding: clamp(24px, 4vw, 40px); }
   .join__form { display: grid; gap: 20px; }
+  .join__form button:disabled { opacity: .6; cursor: wait; }
   .join__row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .join__form label span {
     display: block; margin-bottom: 8px;
