@@ -8,8 +8,12 @@ interface Props {
   description: string;
   lang: Lang;
   page: Page;
+  image?: string;
 }
-const { title, description, lang, page } = Astro.props;
+const { title, description, lang, page, image = '/images/friends-loft.jpg' } = Astro.props;
+// Facebook needs absolute URLs for previews; the domain is `site` in astro.config.mjs.
+const ogImage = Astro.site ? new URL(image, Astro.site).href : image;
+const ogUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -21,7 +25,9 @@ const { title, description, lang, page } = Astro.props;
     {LANGS.map((l) => <link rel="alternate" hreflang={l.code} href={path(l.code, page)} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/friends-loft.jpg" />
+    <meta property="og:image" content={ogImage} />
+    {ogUrl && <meta property="og:url" content={ogUrl} />}
+    <meta property="og:type" content="website" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
