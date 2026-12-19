@@ -37,6 +37,12 @@ const COPY = {
         ['Block and report', 'are always one tap away.'],
       ],
     },
+    game: {
+      eyebrow: 'A little game', h2: 'How long can you hold tree pose?',
+      lead: 'Try it alone, then with friends, and see what changes. It takes about a minute and a half.',
+      cta: 'Play the game',
+      alt: 'Three people from the game doing yoga together by the lake in front of a castle, at sunrise.',
+    },
     paths: {
       eyebrow: 'Pose paths', h2: 'A pose to work toward, one step at a time.',
       lead: 'Choose a pose you’d love to reach and follow a path of small steps. Before you move on, there’s a short check: can you hold this step comfortably for a little while?',
@@ -99,6 +105,12 @@ const COPY = {
         ['Ingen beskeder ud af det blå.', 'En chat åbner først, når nogen foreslår en session.'],
         ['Bloker og anmeld', 'er altid kun ét tryk væk.'],
       ],
+    },
+    game: {
+      eyebrow: 'Et lille spil', h2: 'Hvor længe kan du stå i træet?',
+      lead: 'Prøv alene og så sammen med andre, og se, hvad der sker. Det tager cirka halvandet minut.',
+      cta: 'Spil spillet',
+      alt: 'Tre personer fra spillet dyrker yoga sammen ved søen foran et slot, ved solopgang.',
     },
     paths: {
       eyebrow: 'Stillingsforløb', h2: 'En stilling at arbejde hen imod, ét trin ad gangen.',
@@ -207,6 +219,20 @@ const c = COPY[lang];
       </div>
       <div class="split__art art paths__art">
         <img src="/images/problem-next-step.jpg" alt={c.paths.alt} width="1024" height="1024" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="section section--wash">
+    <div class="wrap split">
+      <div class="split__art art">
+        <img src="/images/game.jpg" alt={c.game.alt} width="1200" height="630" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">{c.game.eyebrow}</p>
+        <h2 class="h2">{c.game.h2}</h2>
+        <p class="lead split__lead">{c.game.lead}</p>
+        <a href={path(lang, 'play')} class="btn btn--primary">{c.game.cta} <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
