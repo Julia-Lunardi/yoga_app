@@ -5,6 +5,7 @@ import { SIGNUP_URL } from '../site';
 export type Role = 'practise' | 'teacher' | 'venue' | 'news';
 interface Props {
   lang: Lang;
+  /** Leave out to make people choose for themselves. */
   role?: Role;
   eyebrow?: string;
   heading: string;
@@ -26,10 +27,11 @@ const COPY = {
     ],
     name: 'Your name', namePh: 'First name is fine',
     email: 'Email', emailPh: 'you@example.com',
-    role: 'I’m joining because',
+    role: 'I’m joining because', choose: 'Choose one',
+    errorRole: 'Please choose why you’re joining, so we write to you about the right thing.',
     city: 'Where do you live?', cityPh: 'Kolding, or nearby',
     message: 'Anything you’d like us to know?',
-    messagePh: 'How long you’ve practised, the times that suit you, or what you teach.',
+    messagePh: 'The times that suit you, what you teach, or a little about your room.',
     optional: '(optional)',
     submit: 'Count me in',
     fine: 'No payment, no commitment. We only use your details to write to you about the pilot.',
@@ -57,10 +59,11 @@ const COPY = {
     ],
     name: 'Dit navn', namePh: 'Fornavn er fint',
     email: 'E-mail', emailPh: 'dig@eksempel.dk',
-    role: 'Jeg er med, fordi',
+    role: 'Jeg er med, fordi', choose: 'Vælg en',
+    errorRole: 'Vælg venligst, hvorfor du er med, så vi skriver til dig om det rigtige.',
     city: 'Hvor bor du?', cityPh: 'Kolding eller omegn',
     message: 'Er der noget, du gerne vil fortælle os?',
-    messagePh: 'Hvor længe du har dyrket yoga, hvilke tider der passer dig, eller hvad du underviser i.',
+    messagePh: 'Hvilke tider der passer dig, hvad du underviser i, eller lidt om dit lokale.',
     optional: '(valgfrit)',
     submit: 'Skriv mig op',
     fine: 'Ingen betaling, ingen forpligtelser. Vi bruger kun dine oplysninger til at skrive til dig om piloten.',
@@ -74,7 +77,7 @@ const COPY = {
     preview: 'Prøveversion: formularen er ikke koblet til endnu, så intet blev sendt.',
   },
 };
-const { lang, role = 'practise', eyebrow, heading, intro } = Astro.props;
+const { lang, role, eyebrow, heading, intro } = Astro.props;
 const c = COPY[lang];
 const roles = (Object.keys(c.roles) as Role[]).map((value) => ({ value, label: c.roles[value] }));
 ---
@@ -97,6 +100,7 @@ const roles = (Object.keys(c.roles) as Role[]).map((value) => ({ value, label: c
         data-lang={lang}
         data-page={Astro.url.pathname}
         data-error={c.error}
+        data-error-role={c.errorRole}
         data-failed={c.failed}
         data-sending={c.sending}
       >
@@ -117,7 +121,8 @@ const roles = (Object.keys(c.roles) as Role[]).map((value) => ({ value, label: c
         </div>
         <label>
           <span>{c.role}</span>
-          <select name="role">
+          <select name="role" required>
+            {!role && <option value="" disabled selected>{c.choose}</option>}
             {roles.map((r) => <option value={r.value} selected={r.value === role}>{r.label}</option>)}
           </select>
         </label>
@@ -163,6 +168,7 @@ const roles = (Object.keys(c.roles) as Role[]).map((value) => ({ value, label: c
       const name = String(data.get('name') ?? '').trim();
       const email = String(data.get('email') ?? '').trim();
       if (!name || !/^\S+@\S+\.\S+$/.test(email)) return fail(form.dataset.error);
+      if (!data.get('role')) return fail(form.dataset.errorRole);
       error.hidden = true;
 
       if (url) {

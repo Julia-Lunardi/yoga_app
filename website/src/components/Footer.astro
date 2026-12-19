@@ -9,7 +9,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI[lang];
 const home = path(lang, 'home');
-const teachers = path(lang, 'teachers');
 ---
 <footer class="foot">
   <div class="wrap">
@@ -19,20 +18,20 @@ const teachers = path(lang, 'teachers');
         <p class="small foot__line">{t.foot.line}</p>
       </div>
       <div>
-        <p class="foot__head">{t.foot.practise}</p>
+        <p class="foot__head">{t.foot.take}</p>
         <ul>
-          <li><a href={`${home}#how`}>{t.nav.how}</a></li>
+          <li><a href={path(lang, 'practise')}>{t.nav.practise}</a></li>
+          <li><a href={path(lang, 'teachers')}>{t.nav.teachers}</a></li>
+          <li><a href={path(lang, 'spaces')}>{t.nav.spaces}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot__head">{t.foot.more}</p>
+        <ul>
           <li><a href={path(lang, 'events')}>{t.nav.events}</a></li>
           <li><a href={path(lang, 'shop')}>{t.nav.shop}</a></li>
           <li><a href={PROTOTYPE_URL} target="_blank" rel="noopener">{t.foot.prototype}</a></li>
           <li><a href={path(lang, 'play')}>{t.foot.play}</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="foot__head">{t.foot.teach}</p>
-        <ul>
-          <li><a href={teachers}>{t.foot.forTeachers}</a></li>
-          <li><a href={`${teachers}#join`}>{t.foot.apply}</a></li>
         </ul>
       </div>
     </div>
