@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'da';
-export type Page = 'home' | 'teachers' | 'events' | 'shop' | 'play' | 'join' | 'joinTeacher' | 'joinSpace';
+export type Page = 'home' | 'practise' | 'teachers' | 'spaces' | 'events' | 'shop' | 'play' | 'join' | 'joinTeacher' | 'joinSpace';
 
 export const LANGS: { code: Lang; label: string; name: string }[] = [
   { code: 'en', label: 'EN', name: 'English' },
@@ -8,7 +8,9 @@ export const LANGS: { code: Lang; label: string; name: string }[] = [
 
 const SLUGS: Record<Page, string> = {
   home: '',
+  practise: 'practise',
   teachers: 'teachers',
+  spaces: 'spaces',
   events: 'events',
   shop: 'mat-and-more',
   play: 'play',
@@ -25,19 +27,17 @@ export const UI = {
   en: {
     skip: 'Skip to content',
     home: 'Mat & Meet, home',
-    nav: { how: 'How it works', events: 'Events', shop: 'Mat & More', teachers: 'For teachers' },
+    nav: { practise: 'Practise', teachers: 'Teach', spaces: 'Offer a space', events: 'Events', shop: 'Mat & More' },
     join: 'Join the pilot',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     language: 'Language',
     foot: {
       line: 'Yoga with people near you. Starting in Kolding.',
-      practise: 'Practise',
-      teach: 'Teach',
+      take: 'Take part',
+      more: 'Have a look around',
       prototype: 'Try the prototype',
       play: 'Play our little game',
-      forTeachers: 'For yoga teachers',
-      apply: 'Apply to teach',
       made: '© 2026 Mat & Meet. Made in Denmark by Chandana & Julia.',
       status: 'The app is a prototype in development.',
     },
@@ -45,19 +45,17 @@ export const UI = {
   da: {
     skip: 'Spring til indhold',
     home: 'Mat & Meet, forside',
-    nav: { how: 'Sådan virker det', events: 'Events', shop: 'Mat & More', teachers: 'For yogalærere' },
+    nav: { practise: 'Dyrk yoga', teachers: 'Undervis', spaces: 'Tilbyd et lokale', events: 'Events', shop: 'Mat & More' },
     join: 'Vær med i piloten',
     openMenu: 'Åbn menu',
     closeMenu: 'Luk menu',
     language: 'Sprog',
     foot: {
       line: 'Yoga sammen med folk tæt på dig. Vi starter i Kolding.',
-      practise: 'Dyrk yoga',
-      teach: 'Undervis',
+      take: 'Vær med',
+      more: 'Kig dig omkring',
       prototype: 'Prøv prototypen',
       play: 'Spil vores lille spil',
-      forTeachers: 'For yogalærere',
-      apply: 'Søg om at undervise',
       made: '© 2026 Mat & Meet. Lavet i Danmark af Chandana & Julia.',
       status: 'Appen er en prototype under udvikling.',
     },

@@ -10,10 +10,11 @@ const { lang, page } = Astro.props;
 const t = UI[lang];
 const homeHref = path(lang, 'home');
 const links: { label: string; href: string; page?: Page }[] = [
-  { label: t.nav.how, href: page === 'home' ? '#how' : `${homeHref}#how` },
+  { label: t.nav.practise, href: path(lang, 'practise'), page: 'practise' },
+  { label: t.nav.teachers, href: path(lang, 'teachers'), page: 'teachers' },
+  { label: t.nav.spaces, href: path(lang, 'spaces'), page: 'spaces' },
   { label: t.nav.events, href: path(lang, 'events'), page: 'events' },
   { label: t.nav.shop, href: path(lang, 'shop'), page: 'shop' },
-  { label: t.nav.teachers, href: path(lang, 'teachers'), page: 'teachers' },
 ];
 ---
 <header class="nav">

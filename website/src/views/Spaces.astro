@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import Join from '../components/Join.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const COPY = {
+  en: {
+    title: 'Offer a space to Mat & Meet',
+    description: 'Have a calm room in Kolding that sits empty some evenings? Mat & Meet is looking for a space for small yoga groups.',
+    eyebrow: 'For studios and spaces',
+    h1: 'Your calm room, with a little more life in it.',
+    lead: 'Most rooms have hours when nobody is there. We’re looking for a space in Kolding where small yoga groups can meet during our pilot, at times that suit you.',
+    cta: 'Offer your space',
+    note: 'No commitment. It starts with a chat.',
+    heroAlt: 'Illustration of a bright, empty yoga studio with mats and blocks laid out in morning light.',
+    doH2: 'What we take care of.',
+    does: [
+      ['Only the hours you choose', 'You tell us when the room is free. We don’t plan anything outside those times.'],
+      ['Groups that fit the room', 'We agree the number of people with you, and bookings stop when it’s reached.'],
+      ['No double bookings', 'A time is held for one group only, so nobody turns up to a room that’s taken.'],
+      ['One contact', 'You talk to Chandana and Julia. We handle the questions from everyone else.'],
+      ['The people', 'We bring together the ones who practise and the teachers, so you don’t have to fill the room yourself.'],
+      ['Care for the space', 'We agree your house rules first, and leave the room as we found it.'],
+    ],
+    fitH2: 'It doesn’t have to be a yoga studio.',
+    fitLead: 'A hall, a clinic, a community room or the back of a shop can work just as well. What matters is that it feels calm.',
+    fitAlt: 'Illustration of three friends practising warrior pose together in a bright loft.',
+    fit: [
+      ['Indoors and warm,', 'with a clean floor and room for a few mats.'],
+      ['Quiet enough', 'to hear a teacher speaking softly.'],
+      ['Free at a regular time,', 'such as one evening a week.'],
+      ['In or near Kolding,', 'where the first sessions will be.'],
+    ],
+    fitSmall: 'Not sure if yours fits? Tell us about it anyway.',
+    startH2: 'How it starts',
+    start: [
+      ['Tell us about the room', 'Where it is, roughly how big, and when it’s usually free.'],
+      ['We come and see it', 'We agree times, terms and house rules with you before anything is announced.'],
+      ['Try it with a small group', 'Afterwards we look at how it went together, and you decide whether to carry on.'],
+    ],
+    join: { eyebrow: 'For studios and spaces', heading: 'Tell us about your space.', intro: 'A few words are enough: where it is, roughly how many mats fit, and when it’s free. We’ll write back to arrange a chat.' },
+  },
+  da: {
+    title: 'Tilbyd et lokale til Mat & Meet',
+    description: 'Har du et roligt lokale i Kolding, der står tomt nogle aftener? Mat & Meet leder efter et sted til små yogahold.',
+    eyebrow: 'For studier og lokaler',
+    h1: 'Dit rolige lokale, med lidt mere liv i.',
+    lead: 'De fleste lokaler har timer, hvor der ikke er nogen. Vi leder efter et sted i Kolding, hvor små yogahold kan mødes under vores pilot, på tidspunkter der passer dig.',
+    cta: 'Tilbyd dit lokale',
+    note: 'Helt uforpligtende. Det starter med en snak.',
+    heroAlt: 'Illustration af et lyst, tomt yogastudie med måtter og blokke lagt frem i morgenlys.',
+    doH2: 'Det tager vi os af.',
+    does: [
+      ['Kun de tider, du vælger', 'Du fortæller os, hvornår lokalet er ledigt. Vi planlægger ikke noget uden for de tider.'],
+      ['Hold, der passer til lokalet', 'Vi aftaler antallet af deltagere med dig, og der lukkes for booking, når det er nået.'],
+      ['Ingen dobbeltbookinger', 'Et tidspunkt er kun reserveret til ét hold, så ingen møder op til et optaget lokale.'],
+      ['Én kontakt', 'Du taler med Chandana og Julia. Vi tager os af spørgsmålene fra alle andre.'],
+      ['Deltagerne', 'Vi samler både dem, der dyrker yoga, og lærerne, så du ikke selv skal fylde lokalet.'],
+      ['Omsorg for stedet', 'Vi aftaler dine husregler først og efterlader lokalet, som vi fandt det.'],
+    ],
+    fitH2: 'Det behøver ikke være et yogastudie.',
+    fitLead: 'En sal, en klinik, et fælleslokale eller baglokalet i en butik kan fungere lige så godt. Det vigtigste er, at der føles roligt.',
+    fitAlt: 'Illustration af tre venner, der laver krigerstilling sammen i et lyst loftsrum.',
+    fit: [
+      ['Indendørs og varmt,', 'med et rent gulv og plads til et par måtter.'],
+      ['Stille nok', 'til at høre en lærer, der taler dæmpet.'],
+      ['Ledigt på et fast tidspunkt,', 'for eksempel én aften om ugen.'],
+      ['I eller tæt på Kolding,', 'hvor de første sessioner bliver.'],
+    ],
+    fitSmall: 'Er du i tvivl, om dit passer? Fortæl os om det alligevel.',
+    startH2: 'Sådan starter det',
+    start: [
+      ['Fortæl os om lokalet', 'Hvor det ligger, cirka hvor stort det er, og hvornår det plejer at være ledigt.'],
+      ['Vi kommer og ser det', 'Vi aftaler tider, vilkår og husregler med dig, før noget bliver annonceret.'],
+      ['Prøv det med et lille hold', 'Bagefter ser vi sammen på, hvordan det gik, og du bestemmer, om vi skal fortsætte.'],
+    ],
+    join: { eyebrow: 'For studier og lokaler', heading: 'Fortæl os om dit lokale.', intro: 'Et par ord er nok: hvor det ligger, cirka hvor mange måtter der er plads til, og hvornår det er ledigt. Vi skriver tilbage og aftaler en snak.' },
+  },
+};
+const c = COPY[lang];
+---
+<Base title={c.title} description={c.description} lang={lang} page="spaces" image="/images/studio-empty.jpg">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1 class="hero__title">{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+        <div class="hero__ctas"><a href="#join" class="btn btn--primary">{c.cta}</a></div>
+        <p class="small hero__note">{c.note}</p>
+      </div>
+      <div class="hero__art art">
+        <img src="/images/studio-empty.jpg" alt={c.heroAlt} width="1400" height="787" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section does">
+    <div class="wrap">
+      <h2 class="h2">{c.doH2}</h2>
+      <ul class="cols">
+        {c.does.map(([title, body]) => <li><h3>{title}</h3><p class="body">{body}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split split--flip">
+      <div>
+        <h2 class="h2">{c.fitH2}</h2>
+        <p class="lead split__lead">{c.fitLead}</p>
+        <ul class="ticks">
+          {c.fit.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+        </ul>
+        <p class="small">{c.fitSmall}</p>
+      </div>
+      <div class="split__art art">
+        <img src="/images/friends-loft.jpg" alt={c.fitAlt} width="1400" height="787" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2">{c.startH2}</h2>
+      <ol class="cols">
+        {c.start.map(([title, body], i) => (
+          <li><span class="num">{i + 1}</span><h3>{title}</h3><p class="body">{body}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Join lang={lang} role="venue" eyebrow={c.join.eyebrow} heading={c.join.heading} intro={c.join.intro} />
+</Base>
+
+<style>
+  .does { background: var(--peach); border-top: 0; }
+  .does .body { color: #5b5066; }
+  .h2 { margin-top: 0; }
+</style>
