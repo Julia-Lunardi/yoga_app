@@ -1,0 +1,72 @@
+---
+// A short page that is only the signup form, with the right option already chosen.
+// Made for linking straight from social posts: /join, /join/teacher, /join/space
+import Base from '../layouts/Base.astro';
+import Join, { type Role } from '../components/Join.astro';
+import type { Lang, Page } from '../i18n';
+
+type Kind = 'practise' | 'teacher' | 'venue';
+interface Props { lang: Lang; kind: Kind }
+const { lang, kind } = Astro.props;
+
+const IMAGE: Record<Kind, string> = {
+  practise: '/images/friends-loft.jpg',
+  teacher: '/images/teacher-guiding.jpg',
+  venue: '/images/studio-empty.jpg',
+};
+
+const PAGE: Record<Kind, Page> = { practise: 'join', teacher: 'joinTeacher', venue: 'joinSpace' };
+
+const COPY = {
+  en: {
+    practise: {
+      title: 'Join the Mat & Meet pilot',
+      description: 'Find people near you to practise yoga with. Sign up for the small Mat & Meet pilot in Kolding.',
+      eyebrow: 'Join the pilot',
+      heading: 'Be one of the first on the mat.',
+      intro: 'Tell us a little about yourself and we’ll write before the first sessions in Kolding.',
+    },
+    teacher: {
+      title: 'Teach with Mat & Meet',
+      description: 'We’re looking for yoga teachers in Kolding to lead the first Mat & Meet sessions. Apply in two minutes.',
+      eyebrow: 'For yoga teachers',
+      heading: 'Teach the first sessions with us.',
+      intro: 'Tell us a little about how you teach. We’ll get back to you for a short chat before the pilot starts in Kolding.',
+    },
+    venue: {
+      title: 'Offer a space to Mat & Meet',
+      description: 'Have a calm room in Kolding that sits empty some evenings? We’re looking for a space for small yoga groups.',
+      eyebrow: 'For studios and spaces',
+      heading: 'Have a calm room in Kolding?',
+      intro: 'We’re looking for a space for small yoga groups during the pilot. Tell us about yours, and we’ll agree times and details with you first.',
+    },
+  },
+  da: {
+    practise: {
+      title: 'Vær med i Mat & Meet-piloten',
+      description: 'Find folk tæt på dig at dyrke yoga med. Skriv dig op til den lille Mat & Meet-pilot i Kolding.',
+      eyebrow: 'Vær med i piloten',
+      heading: 'Vær blandt de første på måtten.',
+      intro: 'Fortæl os lidt om dig selv, så skriver vi, inden de første sessioner i Kolding.',
+    },
+    teacher: {
+      title: 'Undervis med Mat & Meet',
+      description: 'Vi leder efter yogalærere i Kolding til de første Mat & Meet-sessioner. Det tager to minutter at søge.',
+      eyebrow: 'For yogalærere',
+      heading: 'Undervis på de første sessioner med os.',
+      intro: 'Fortæl os lidt om, hvordan du underviser. Vi vender tilbage for en kort snak, inden piloten starter i Kolding.',
+    },
+    venue: {
+      title: 'Tilbyd et lokale til Mat & Meet',
+      description: 'Har du et roligt lokale i Kolding, der står tomt nogle aftener? Vi leder efter et sted til små yogahold.',
+      eyebrow: 'For studier og lokaler',
+      heading: 'Har du et roligt lokale i Kolding?',
+      intro: 'Vi leder efter et lokale til små yogahold under piloten. Fortæl os om dit, så aftaler vi tider og detaljer med dig først.',
+    },
+  },
+};
+const c = COPY[lang][kind];
+---
+<Base title={c.title} description={c.description} lang={lang} page={PAGE[kind]} image={IMAGE[kind]}>
+  <Join lang={lang} role={kind as Role} eyebrow={c.eyebrow} heading={c.heading} intro={c.intro} />
+</Base>

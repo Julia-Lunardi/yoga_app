@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'da';
-export type Page = 'home' | 'teachers' | 'events' | 'shop';
+export type Page = 'home' | 'teachers' | 'events' | 'shop' | 'join' | 'joinTeacher' | 'joinSpace';
 
 export const LANGS: { code: Lang; label: string; name: string }[] = [
   { code: 'en', label: 'EN', name: 'English' },
@@ -11,6 +11,9 @@ const SLUGS: Record<Page, string> = {
   teachers: 'teachers',
   events: 'events',
   shop: 'mat-and-more',
+  join: 'join',
+  joinTeacher: 'join/teacher',
+  joinSpace: 'join/space',
 };
 
 export function path(lang: Lang, page: Page): string {
