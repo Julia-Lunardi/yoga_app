@@ -391,7 +391,7 @@ const words = JSON.stringify({ ...c.words, url: url.replace('https://', '') }).r
       ['intro', 'walk', 'riddle', 'ready', 'fell', 'arrive', 'done'].forEach((k) => { is[k] = p === k; });
       const warm = p === 'arrive' || p === 'together' || p === 'done';
       const vars = warm
-        ? '--sky1:#cdbbe6;--sky2:#fbdcc6;--sun:#f3a583;--hill:#c9b4d6;--brick:#c9785f;--roof:#7d4a58;--win:#ffe7a8;--tree:#7f9c7c;--lake:#b9c9ea;--grass:#a9c197;--path:#f0dcc4'
+        ? '--sky1:#eae0f5;--sky2:#fff1e4;--sun:#fbcdb2;--hill:#e3d6ea;--brick:#e2a68f;--roof:#b27f83;--win:#fff3cf;--tree:#b3c7ac;--lake:#d8e3f5;--grass:#d3e0c4;--path:#fbeedd'
         : '--sky1:#c9c5d0;--sky2:#dedae1;--sun:#ebe8ec;--hill:#bab4c3;--brick:#a39ba6;--roof:#837b8b;--win:#c9c4cd;--tree:#9aa09e;--lake:#b6bac6;--grass:#adb2ad;--path:#cdc8cc';
       const max = Math.max(1, s.alone, s.together);
       return {
