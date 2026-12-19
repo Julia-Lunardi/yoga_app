@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'da';
-export type Page = 'home' | 'teachers' | 'events' | 'shop' | 'join' | 'joinTeacher' | 'joinSpace';
+export type Page = 'home' | 'teachers' | 'events' | 'shop' | 'play' | 'join' | 'joinTeacher' | 'joinSpace';
 
 export const LANGS: { code: Lang; label: string; name: string }[] = [
   { code: 'en', label: 'EN', name: 'English' },
@@ -11,6 +11,7 @@ const SLUGS: Record<Page, string> = {
   teachers: 'teachers',
   events: 'events',
   shop: 'mat-and-more',
+  play: 'play',
   join: 'join',
   joinTeacher: 'join/teacher',
   joinSpace: 'join/space',
@@ -34,6 +35,7 @@ export const UI = {
       practise: 'Practise',
       teach: 'Teach',
       prototype: 'Try the prototype',
+      play: 'Play our little game',
       forTeachers: 'For yoga teachers',
       apply: 'Apply to teach',
       made: '© 2026 Mat & Meet. Made in Denmark by Chandana & Julia.',
@@ -53,6 +55,7 @@ export const UI = {
       practise: 'Dyrk yoga',
       teach: 'Undervis',
       prototype: 'Prøv prototypen',
+      play: 'Spil vores lille spil',
       forTeachers: 'For yogalærere',
       apply: 'Søg om at undervise',
       made: '© 2026 Mat & Meet. Lavet i Danmark af Chandana & Julia.',

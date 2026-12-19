@@ -1,0 +1,490 @@
+---
+// A one-level game, full screen, without the site's navigation. Difficulty: TUNE in the script below.
+import { UI, path, type Lang } from '../i18n';
+import { BENCHES, COINS, LAMPS, PAIRS, PUDDLES, at } from '../game/course';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'en' ? 'da' : 'en';
+const abs = (p: string) => new URL(p, Astro.site).href;
+
+const COPY = {
+  en: {
+    title: 'Hold it together: a little yoga game from Mat & Meet',
+    description: 'How long can you hold tree pose? Try it alone, then with friends. What’s your score?',
+    name: 'Hold it together', level: 'Level 1: tree pose',
+    intro: 'Grab your mat, catch some coins, solve a riddle. Then see how long you can stand on one leg.',
+    start: 'Start', jump: 'Tap to jump', left: 'Left', right: 'Right',
+    riddle: 'I stand on one leg my whole life, and only drop things in autumn. What am I?',
+    answers: ['A flamingo', 'A tree', 'A yoga teacher'],
+    readyTitle: 'Yes! That’s your pose.', readyHow: 'When you tip one way, tap the other side to straighten up.', tryAlone: 'Try it alone',
+    fellText: 'Balancing is hard when there’s nobody to laugh with when you fall over. Then you hear a mat unroll beside you.', lookUp: 'Look up',
+    arriveTitle: '“Room for two more?”', arriveText: 'With company you wobble less, and your new friends will catch you twice.', holdTogether: 'Hold it together',
+    breaths: 'breaths', alone: 'Alone', together: 'Together', yourScore: 'What’s your score?', again: 'Play again', findPeople: 'Find your people',
+    words: {
+      walk: ['Tuesday evening. Just you and your mat.', 'Everyone else seems to have someone.', 'You’ve been meaning to find a yoga friend.', 'The park is quiet. Maybe here?'],
+      splash: 'Splash! Mind the puddles.', coin: 'coin', coins: 'coins', breath: 'breath', breaths: 'breaths',
+      wrong: 'Good guess, but no. Try another.', coinHelps: 'Your {0} coin helps you start steady.', coinsHelp: 'Your {0} coins help you start steady.',
+      breathe: 'Breathe in, breathe out.', ready2: 'Two friends ready to catch you.', catch1: '“Got you!” One catch left.', catch0: '“Got you!” You’re on your own now.',
+      oops: 'Oops.', timber: 'Timber!', held1: 'You held it for {0} breath.', held: 'You held it for {0} breaths.',
+      share: 'I held tree pose for {0} breaths: {1} alone, {2} together. What’s your score?',
+      shareBtn: 'Share my score', copyBtn: 'Copy my score', copied: 'Copied. Paste it anywhere.',
+      sceneGrey: 'One person with a yoga mat by a grey lake in front of a castle', sceneWarm: 'Three people practising yoga together by the lake in front of a castle, at sunrise',
+    },
+  },
+  da: {
+    title: 'Hold balancen: et lille yogaspil fra Mat & Meet',
+    description: 'Hvor længe kan du stå i træet? Prøv alene og så sammen med andre. Hvad er din score?',
+    name: 'Hold balancen', level: 'Bane 1: træet',
+    intro: 'Tag din måtte, fang nogle mønter, og løs en gåde. Se så, hvor længe du kan stå på ét ben.',
+    start: 'Start', jump: 'Tryk for at hoppe', left: 'Venstre', right: 'Højre',
+    riddle: 'Jeg står på ét ben hele livet og taber kun noget om efteråret. Hvad er jeg?',
+    answers: ['En flamingo', 'Et træ', 'En yogalærer'],
+    readyTitle: 'Ja! Det er din stilling.', readyHow: 'Når du vipper til den ene side, så tryk på den anden for at rette dig op.', tryAlone: 'Prøv alene',
+    fellText: 'Det er svært at holde balancen, når der ikke er nogen at grine sammen med, når du vælter. Så hører du en måtte blive rullet ud ved siden af dig.', lookUp: 'Kig op',
+    arriveTitle: '“Er der plads til to mere?”', arriveText: 'I selskab vakler du mindre, og dine nye venner griber dig to gange.', holdTogether: 'Hold balancen sammen',
+    breaths: 'åndedrag', alone: 'Alene', together: 'Sammen', yourScore: 'Hvad er din score?', again: 'Spil igen', findPeople: 'Find en makker',
+    words: {
+      walk: ['Tirsdag aften. Bare dig og din måtte.', 'Alle andre ser ud til at have nogen.', 'Du har længe villet finde en yogamakker.', 'Parken er stille. Måske her?'],
+      splash: 'Plask! Pas på vandpytterne.', coin: 'mønt', coins: 'mønter', breath: 'åndedrag', breaths: 'åndedrag',
+      wrong: 'Godt gæt, men nej. Prøv en anden.', coinHelps: 'Din {0} mønt giver dig en roligere start.', coinsHelp: 'Dine {0} mønter giver dig en roligere start.',
+      breathe: 'Træk vejret ind, og pust ud.', ready2: 'To venner står klar til at gribe dig.', catch1: '“Jeg har dig!” Én gang tilbage.', catch0: '“Jeg har dig!” Nu er det op til dig.',
+      oops: 'Ups.', timber: 'Der røg den!', held1: 'Du holdt den i {0} åndedrag.', held: 'Du holdt den i {0} åndedrag.',
+      share: 'Jeg stod i træet i {0} åndedrag: {1} alene, {2} sammen. Hvad er din score?',
+      shareBtn: 'Del min score', copyBtn: 'Kopiér min score', copied: 'Kopieret. Sæt den ind, hvor du vil.',
+      sceneGrey: 'En person med en yogamåtte ved en grå sø foran et slot', sceneWarm: 'Tre personer, der dyrker yoga sammen ved søen foran et slot, ved solopgang',
+    },
+  },
+};
+const c = COPY[lang];
+const url = abs(path(lang, 'play'));
+const words = JSON.stringify({ ...c.words, url: url.replace('https://', '') }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{c.title}</title>
+<meta name="description" content={c.description} />
+<link rel="alternate" hreflang="en" href={abs(path('en', 'play'))} />
+<link rel="alternate" hreflang="da" href={abs(path('da', 'play'))} />
+<meta property="og:title" content={c.title} />
+<meta property="og:description" content={c.description} />
+<meta property="og:image" content={abs('/images/game.jpg')} />
+<meta property="og:url" content={url} />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" />
+</head>
+<body>
+<main class="hg" id="stage">
+
+<div class="lift" style="position: absolute; left: 0; top: 0; width: 390px; transition: transform .9s" data-style="transform:lift">
+<svg width="390" height="1040" viewBox="0 0 390 1040" role="img" data-label="sceneLabel" style="display: block; overflow: visible">
+  <defs><linearGradient id="hgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--sky1)"></stop><stop offset="1" style="stop-color: var(--sky2)"></stop></linearGradient></defs>
+  <rect x="-1500" y="-1500" width="3400" height="1501" style="fill: var(--sky1)"></rect><rect x="-1500" width="3400" height="560" fill="url(#hgSky)"></rect>
+  <circle data-ref="sun" cx="195" cy="390" r="118" style="fill: var(--sun)"></circle>
+
+  <g data-ref="far">
+    <path d="M-1500 520 V474 Q-1250 440 -1000 466 T-500 456 T-20 470 Q60 440 150 462 T330 452 T520 468 T1000 456 T1500 470 T2000 460 V520 Z" style="fill: var(--hill)"></path>
+    <g>
+      <path d="M22 448 L34 430 H118 V448 Z" style="fill: var(--roof)"></path>
+      <rect x="22" y="447" width="98" height="46" style="fill: var(--brick)"></rect>
+      <rect x="112" y="386" width="42" height="107" style="fill: var(--brick)"></rect>
+      <rect x="141" y="386" width="13" height="107" style="fill: var(--roof)" opacity=".28"></rect>
+      <rect x="108" y="380" width="50" height="8" style="fill: var(--roof)"></rect>
+      <path d="M111 380 v-6 h5 v6 M122 380 v-6 h5 v6 M134 380 v-6 h5 v6 M146 380 v-6 h5 v6" style="fill: var(--roof)"></path>
+      <g style="fill: var(--win)"><rect x="32" y="457" width="7" height="11"></rect><rect x="50" y="457" width="7" height="11"></rect><rect x="68" y="457" width="7" height="11"></rect><rect x="86" y="457" width="7" height="11"></rect><rect x="41" y="475" width="7" height="11"></rect><rect x="59" y="475" width="7" height="11"></rect><rect x="77" y="475" width="7" height="11"></rect><rect x="123" y="404" width="8" height="13"></rect><rect x="123" y="430" width="8" height="13"></rect><rect x="123" y="456" width="8" height="13"></rect></g>
+    </g>
+    <g style="fill: var(--tree)"><ellipse cx="300" cy="462" rx="24" ry="32"></ellipse><ellipse cx="338" cy="470" rx="30" ry="26"></ellipse><ellipse cx="384" cy="460" rx="26" ry="36"></ellipse><ellipse cx="432" cy="470" rx="32" ry="28"></ellipse><ellipse cx="4" cy="478" rx="20" ry="20"></ellipse></g>
+    <rect x="-1500" y="490" width="3600" height="34" style="fill: var(--lake)"></rect>
+    <path d="M30 502 h60 M130 510 h44 M230 501 h70 M330 511 h40" fill="none" stroke="#fffbf8" stroke-width="2" stroke-linecap="round" opacity=".5"></path>
+  </g>
+  <rect x="-1500" y="520" width="3400" height="2000" style="fill: var(--grass)"></rect>
+  <rect x="-1500" y="540" width="3400" height="44" style="fill: var(--path)"></rect>
+
+  <g data-if="is.walk">
+  <g data-ref="world">
+        {LAMPS.map((x) => <g transform={at(x, 548)}><rect x="-2.5" y="-150" width="5" height="150" fill="#6f6480"></rect><path d="M-12 -150 h24 l-5 -20 h-14 Z" fill="#6f6480"></path><circle cx="0" cy="-158" r="6" fill="#fff3d6"></circle></g>)}
+        {PAIRS.map((x) => <g transform={at(x, 546)} fill="#a79fb3"><circle cx="-13" cy="-92" r="11"></circle><path d="M-28 0 V-58 Q-28 -78 -13 -78 Q2 -78 2 -58 V0 Z"></path><circle cx="18" cy="-84" r="11"></circle><path d="M3 0 V-50 Q3 -70 18 -70 Q33 -70 33 -50 V0 Z"></path></g>)}
+        {BENCHES.map((x) => <g transform={at(x, 546)}><path d="M-38 -30 H38 M-38 -18 H38 M-30 -18 V2 M30 -18 V2" stroke="#7d6f74" stroke-width="5" stroke-linecap="round" fill="none"></path></g>)}
+        {PUDDLES.map((x) => <g transform={at(x, 566)}><ellipse rx="34" ry="8" fill="#7f93b5"></ellipse><ellipse cx="-8" cy="-2" rx="14" ry="2.5" fill="#c3d0e4"></ellipse></g>)}
+        {COINS.map(([x, h]) => <g transform={at(x, 560 - h)} data-coin><circle r="12" fill="#b97f22"></circle><circle cx="-1" cy="-1" r="11" fill="#f0bd5c"></circle><path d="M-1 5 C-8 2 -7 -4 -1 -8 C5 -4 6 2 -1 5 Z" fill="#b97f22"></path></g>)}
+  </g>
+  <ellipse cx="95" cy="562" rx="24" ry="5" fill="#3a2f4a" opacity=".16"></ellipse>
+  <g data-ref="walker" transform="translate(95,560)"><g transform="scale(.21)">
+    <path data-ref="legB" d="M0 -262 L0 -10" stroke="#4b3a6d" stroke-width="50" stroke-linecap="round"></path>
+    <path data-ref="legA" d="M0 -262 L0 -10" stroke="#5e4a86" stroke-width="50" stroke-linecap="round"></path>
+    <rect x="-20" y="-500" width="40" height="44" fill="#c98b5e"></rect>
+    <path d="M-66 -440 Q-66 -478 -34 -478 L34 -478 Q66 -478 66 -440 L52 -242 L-52 -242 Z" fill="#e8b04f"></path>
+    <rect x="-120" y="-372" width="200" height="62" rx="31" fill="#e89676"></rect><circle cx="72" cy="-341" r="31" fill="#c87356"></circle><circle cx="72" cy="-341" r="14" fill="#e89676"></circle>
+    <path d="M-40 -440 L-70 -340 L20 -318" stroke="#c98b5e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+    <circle cx="0" cy="-612" r="34" fill="#3b2418"></circle><circle cx="0" cy="-540" r="60" fill="#c98b5e"></circle>
+    <path d="M-60 -536 A60 60 0 0 1 60 -536 Q30 -562 -60 -536 Z" fill="#3b2418"></path>
+    <circle cx="18" cy="-532" r="6" fill="#2b1f2a"></circle><circle cx="46" cy="-532" r="6" fill="#2b1f2a"></circle><path d="M24 -506 H42" stroke="#2b1f2a" stroke-width="6" stroke-linecap="round"></path>
+  </g></g>
+  </g>
+
+  <g data-if="still">
+  <g class="come" style="" data-style="transform:leftIn;opacity:friends"><g transform="translate(70,572) scale(.28)">
+    <rect x="-215" y="-14" width="430" height="34" rx="17" fill="#a796cf"></rect>
+    <path d="M-72 -210 Q-128 -150 -146 -70 M72 -210 Q128 -150 146 -70" stroke="#efc3a2" stroke-width="36" stroke-linecap="round" fill="none"></path>
+    <rect x="-20" y="-262" width="40" height="44" fill="#efc3a2"></rect>
+    <path d="M-78 -196 Q-78 -236 -40 -236 L40 -236 Q78 -236 78 -196 L64 -70 L-64 -70 Z" fill="#b3a1de"></path>
+    <path d="M-190 -30 C-190 -92 -110 -104 0 -96 C110 -104 190 -92 190 -30 C190 -6 160 -2 130 -2 L-130 -2 C-160 -2 -190 -6 -190 -30 Z" fill="#5e4a86"></path>
+    <circle cx="-146" cy="-66" r="24" fill="#efc3a2"></circle><circle cx="146" cy="-66" r="24" fill="#efc3a2"></circle>
+    <circle cx="0" cy="-300" r="60" fill="#efc3a2"></circle>
+    <path d="M-61 -292 C-66 -350 -30 -372 4 -370 C44 -368 70 -342 61 -290 C50 -318 20 -330 -14 -322 C-38 -316 -54 -306 -61 -292 Z" fill="#7a4a2a"></path>
+    <path d="M-60 -300 C-60 -240 -34 -222 0 -220 C34 -222 60 -240 60 -300 C50 -262 26 -252 0 -252 C-26 -252 -50 -262 -60 -300 Z" fill="#7a4a2a"></path>
+    <circle cx="-14" cy="-298" r="6" fill="#2b1f2a"></circle><circle cx="26" cy="-298" r="6" fill="#2b1f2a"></circle><path d="M-8 -274 Q6 -262 20 -274" stroke="#2b1f2a" stroke-width="6" stroke-linecap="round" fill="none"></path>
+  </g></g>
+  <g class="come" style="" data-style="transform:rightIn;opacity:friends"><g transform="translate(318,572) scale(.28)">
+    <rect x="-200" y="-14" width="400" height="34" rx="17" fill="#d9879a"></rect>
+    <path d="M-22 -250 L-132 -150 L-140 -14 M22 -250 L168 -14" stroke="#5e4a86" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+    <ellipse cx="-160" cy="-8" rx="36" ry="14" fill="#7a4a2e"></ellipse><ellipse cx="184" cy="-8" rx="32" ry="13" fill="#7a4a2e"></ellipse>
+    <path d="M-60 -432 H-222 M60 -432 H222" stroke="#7a4a2e" stroke-width="32" stroke-linecap="round" fill="none"></path>
+    <rect x="-22" y="-482" width="44" height="44" fill="#7a4a2e"></rect>
+    <path d="M-82 -418 Q-82 -458 -44 -458 L44 -458 Q82 -458 82 -418 L58 -240 L-58 -240 Z" fill="#fff8ee"></path>
+    <g fill="#2b1a12"><circle cx="0" cy="-532" r="74"></circle><circle cx="-52" cy="-550" r="46"></circle><circle cx="52" cy="-550" r="46"></circle><circle cx="-60" cy="-502" r="42"></circle><circle cx="60" cy="-502" r="42"></circle><circle cx="-30" cy="-588" r="42"></circle><circle cx="30" cy="-588" r="42"></circle></g>
+    <circle cx="0" cy="-520" r="58" fill="#7a4a2e"></circle>
+    <circle cx="-26" cy="-522" r="6" fill="#1c1210"></circle><circle cx="14" cy="-522" r="6" fill="#1c1210"></circle><path d="M-20 -498 Q-6 -486 8 -498" stroke="#1c1210" stroke-width="6" stroke-linecap="round" fill="none"></path>
+  </g></g>
+  <rect x="141" y="568" width="108" height="11" rx="5.5" fill="#e89676"></rect>
+  <g data-ref="tree" transform="translate(195,570)"><g transform="scale(.36)">
+    <path d="M-46 -462 L-112 -590 L-4 -690 M46 -462 L112 -590 L4 -690" stroke="#c98b5e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+    <path d="M12 -270 L12 -10" stroke="#5e4a86" stroke-width="50" stroke-linecap="round" fill="none"></path>
+    <path d="M-20 -262 L-120 -190 L-6 -170" stroke="#5e4a86" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+    <ellipse cx="22" cy="-6" rx="34" ry="14" fill="#c98b5e"></ellipse>
+    <rect x="-20" y="-500" width="40" height="44" fill="#c98b5e"></rect>
+    <path d="M-66 -440 Q-66 -478 -34 -478 L34 -478 Q66 -478 66 -440 L52 -262 L-52 -262 Z" fill="#e8b04f"></path>
+    <circle cx="0" cy="-612" r="34" fill="#3b2418"></circle><circle cx="0" cy="-540" r="60" fill="#c98b5e"></circle>
+    <path d="M-60 -536 A60 60 0 0 1 60 -536 Q30 -562 -60 -536 Z" fill="#3b2418"></path>
+    <circle cx="-20" cy="-530" r="6" fill="#2b1f2a"></circle><circle cx="20" cy="-530" r="6" fill="#2b1f2a"></circle>
+    <path data-ref="mouth" d="M-12 -506 H12" stroke="#2b1f2a" stroke-width="6" stroke-linecap="round" fill="none"></path>
+  </g></g>
+  </g>
+</svg>
+</div>
+
+<div data-if="showCoins" class="when">
+<div class="pill" style="position: absolute; top: 24px; left: 20px"><svg width="22" height="22" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="12" fill="#b97f22"></circle><circle cx="-1" cy="-1" r="11" fill="#f0bd5c"></circle></svg><span data-text="coinText"></span></div>
+</div>
+
+<div data-if="is.walk" class="when">
+<p class="serif" style="position: absolute; top: 96px; left: 28px; right: 28px; text-align: center; font-size: 25px; line-height: 32px"><span data-text="caption"></span></p>
+<button class="pad" style="left: 0; right: 0" data-press="jumpP" data-click="jumpK"><span class="knob" style="min-width: 220px">{c.jump}</span></button>
+</div>
+
+<div data-if="holding" class="when">
+<div style="position: absolute; top: 48px; left: 0; right: 0; text-align: center">
+  <div class="serif" style="font-size: 84px; line-height: 84px"><span data-text="breaths"></span></div>
+  <div style="font-size: 17px; font-weight: 600; margin-top: 4px"><span data-text="breathWord"></span></div>
+  <div style="font-size: 16px; margin-top: 8px; min-height: 24px"><span data-text="holdLine"></span></div>
+</div>
+<button class="pad" style="left: 0; width: 50%" data-press="leftP" data-click="leftK"><span class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg>{c.left}</span></button>
+<button class="pad" style="right: 0; width: 50%" data-press="rightP" data-click="rightK"><span class="knob">{c.right}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"></path></svg></span></button>
+</div>
+
+<div data-if="is.intro" class="when">
+<h1 class="serif" style="position: absolute; top: 76px; left: 24px; right: 24px; text-align: center; font-size: 46px; line-height: 49px">{c.name}</h1>
+<div class="panel">
+  <h2 class="serif" style="font-size: 25px; line-height: 30px">{c.level}</h2>
+  <p>{c.intro}</p>
+  <button class="btn" data-click="start">{c.start}</button>
+</div>
+</div>
+
+<div data-if="is.riddle" class="when">
+<div class="panel">
+  <h2 class="serif" style="font-size: 25px; line-height: 31px">{c.riddle}</h2>
+  <button class="btn out" data-click="wrong">{c.answers[0]}</button>
+  <button class="btn out" data-click="right">{c.answers[1]}</button>
+  <button class="btn out" data-click="wrong">{c.answers[2]}</button>
+  <p aria-live="polite" style="min-height: 23px"><span data-text="riddleNote"></span></p>
+</div>
+</div>
+
+<div data-if="is.ready" class="when">
+<div class="panel">
+  <h2 class="serif" style="font-size: 25px; line-height: 30px">{c.readyTitle}</h2>
+  <p><span data-text="readyText"></span> {c.readyHow}</p>
+  <button class="btn" data-click="holdAlone">{c.tryAlone}</button>
+</div>
+</div>
+
+<div data-if="is.fell" class="when">
+<div class="panel">
+  <h2 class="serif" style="font-size: 25px; line-height: 30px"><span data-text="fellTitle"></span></h2>
+  <p>{c.fellText}</p>
+  <button class="btn" data-click="lookUp">{c.lookUp}</button>
+</div>
+</div>
+
+<div data-if="is.arrive" class="when">
+<div class="panel">
+  <h2 class="serif" style="font-size: 25px; line-height: 30px">{c.arriveTitle}</h2>
+  <p>{c.arriveText}</p>
+  <button class="btn" data-click="holdTogether">{c.holdTogether}</button>
+</div>
+</div>
+
+<div data-if="is.done" class="when">
+<div class="panel" style="gap: 12px">
+  <div style="display: flex; align-items: baseline; gap: 12px"><span class="serif" style="font-size: 72px; line-height: 68px"><span data-text="total"></span></span><h2 class="serif" style="font-size: 27px">{c.breaths}</h2></div>
+  <div style="display: grid; grid-template-columns: 84px minmax(0, 1fr) 30px; gap: 8px 10px; align-items: center; font-size: 15px; font-weight: 600">
+    <span>{c.alone}</span><span style="height: 14px; border-radius: 7px; background: #a79fb3" data-style="width:aloneW"></span><span style="text-align: right"><span data-text="alone"></span></span>
+    <span>{c.together}</span><span style="height: 14px; border-radius: 7px; background: #e89676" data-style="width:togetherW"></span><span style="text-align: right"><span data-text="together"></span></span>
+  </div>
+  <h3 class="serif" style="font-size: 23px; line-height: 28px; margin-top: 2px">{c.yourScore}</h3>
+  <button class="btn" data-click="share"><span data-text="shareLabel"></span></button>
+  <div data-if="shareFallback" class="when"><p style="user-select: text; -webkit-user-select: text; font-size: 14px; line-height: 20px"><span data-text="shareText"></span></p></div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <button class="btn out" data-click="again">{c.again}</button>
+    <a class="btn out" href={path(lang, 'join')}>{c.findPeople}</a>
+  </div>
+</div>
+</div>
+</main>
+<nav class="corner" aria-label="Mat & Meet">
+  <a href={path(other, 'play')} hreflang={other} lang={other}>{other === 'da' ? 'Dansk' : 'English'}</a>
+  <a href={path(lang, 'home')} aria-label={UI[lang].home}>Mat &amp; Meet</a>
+</nav>
+<script type="application/json" id="words" is:inline set:html={words}></script>
+<script>
+  // @ts-nocheck
+  import { COINS, PUDDLES, at } from '../game/course';
+
+  const words = JSON.parse(document.getElementById('words')!.textContent!);
+  const fill = (text: string, ...n: number[]) => n.reduce((t, v, i) => t.replace('{' + i + '}', String(v)), text);
+  // Phones get the share sheet; computers copy the text.
+  const canShare = !!navigator.share && matchMedia('(pointer: coarse)').matches;
+
+  const TUNE = {
+    breath: 1.6,            // seconds per breath
+    speed: 165, length: 2560,
+    alone: { tip: 1.7, grow: 0.55, drag: 1.2, gust: 1.6 },
+    together: { tip: 1.2, grow: 0.135, drag: 1.7, gust: 1.5 },
+    push: 1.05,             // how much one tap moves you
+    catches: 2
+  };
+
+  class Game {
+    state = { phase: 'intro', coins: 0, taken: {}, caption: '', breaths: 0, alone: 0, together: 0, catches: 0, line: '', note: '', shared: '' };
+    el = Object.fromEntries([...document.querySelectorAll('[data-ref]')].map((n) => [n.dataset.ref, n]));
+    setState(next) { Object.assign(this.state, next); draw(this.renderVals()); }
+
+    put(name, key, value) { const n = this.el[name]; if (n) n.setAttribute(key, value); }
+
+    run(step) {
+      cancelAnimationFrame(this.raf);
+      let last = performance.now();
+      const tick = (now) => {
+        const dt = Math.min(0.034, Math.max(0, (now - last) / 1000)); last = now;
+        if (step(dt) !== false) this.raf = requestAnimationFrame(tick);
+      };
+      this.raf = requestAnimationFrame(tick);
+    }
+
+    // ---- the walk
+    start = () => {
+      this.w = { x: 0, y: 0, v: 0, t: 0, coins: 0, taken: {}, hit: {}, cap: -1 };
+      this.setState({ phase: 'walk', coins: 0, taken: {}, breaths: 0, alone: 0, together: 0, line: '', note: '', shared: '', caption: '' });
+      this.run(this.walkStep);
+    };
+    walkStep = (dt) => {
+      const w = this.w; w.t += dt; w.x += TUNE.speed * dt;
+      w.v -= 1150 * dt; w.y = Math.max(0, w.y + w.v * dt); if (w.y === 0 && w.v < 0) w.v = 0;
+      const px = w.x + 95;
+      let changed = false;
+      COINS.forEach((c, i) => {
+        if (!w.taken[i] && Math.abs(c[0] - px) < 26 && c[1] > w.y - 6 && c[1] < w.y + 146) { w.taken[i] = true; w.coins++; changed = true; }
+      });
+      let splash = false;
+      PUDDLES.forEach((x, i) => {
+        if (!w.hit[i] && w.y < 4 && Math.abs(x - px) < 32) { w.hit[i] = true; w.coins = Math.max(0, w.coins - 2); changed = splash = true; w.splash = w.t; }
+      });
+      const caps = words.walk;
+      const cap = Math.min(3, Math.floor(w.x / TUNE.length * 4));
+      const wet = w.splash !== undefined && w.t - w.splash < 1.1;
+      const text = wet ? words.splash : caps[cap];
+      if (changed || text !== this.state.caption) this.setState({ coins: w.coins, taken: { ...w.taken }, caption: text });
+      this.put('world', 'transform', at(-w.x, 0));
+      this.put('far', 'transform', at(-w.x * 0.035, 0));
+      this.put('walker', 'transform', at(95, 560 - w.y));
+      const s = w.y > 0 ? 20 : Math.sin(w.t * 10) * 24;
+      this.put('legA', 'transform', 'rotate(' + s + ' 0 -262)');
+      this.put('legB', 'transform', 'rotate(' + -s + ' 0 -262)');
+      if (w.x >= TUNE.length) { this.put('far', 'transform', at(0, 0)); this.setState({ phase: 'riddle' }); return false; }
+    };
+    jump = () => { if (this.w && this.w.y === 0) this.w.v = 430; };
+
+    // ---- the pose
+    hold(mode) {
+      const t = TUNE[mode];
+      this.h = { mode, t: 0, a: 0, v: (Math.random() < 0.5 ? -1 : 1) * 0.15, gust: 0, next: 0, catches: mode === 'together' ? TUNE.catches : 0,
+        tip: t.tip - (mode === 'alone' ? Math.min(0.9, this.state.coins * 0.03) : 0) };
+      this.setState({ phase: mode, breaths: 0, catches: this.h.catches, line: mode === 'alone' ? words.breathe : words.ready2 });
+      this.run(this.holdStep);
+    }
+    holdStep = (dt) => {
+      const h = this.h, t = TUNE[h.mode]; h.t += dt; h.next -= dt;
+      if (h.next <= 0) { h.gust = (Math.random() * 2 - 1) * t.gust; h.next = 0.5 + Math.random() * 0.7; }
+      const tip = h.tip + t.grow * h.t;
+      h.v += (tip * h.a + h.gust * (1 + h.t * 0.02) - t.drag * h.v) * dt;
+      h.a += h.v * dt;
+      if (Math.abs(h.a) >= 1) {
+        if (h.catches > 0) {
+          h.catches--; h.a *= 0.15; h.v = 0; h.gust = 0; h.next = 1;
+          this.setState({ line: h.catches ? words.catch1 : words.catch0 });
+        } else return this.fall();
+      }
+      this.pose(h.a);
+      const b = Math.floor(h.t / TUNE.breath);
+      if (b !== this.state.breaths) this.setState({ breaths: b });
+      this.put('sun', 'r', 118 + 16 * Math.sin(h.t / TUNE.breath * Math.PI * 2 - Math.PI / 2));
+    };
+    pose(a) {
+      this.put('tree', 'transform', at(195, 570) + ' rotate(' + a * 24 + ')');
+      const m = Math.abs(a) > 0.55 ? 'M-7 -504 a7 8 0 1 0 14 0 a7 8 0 1 0 -14 0' : this.h && this.h.mode === 'together' ? 'M-14 -508 Q0 -494 14 -508' : 'M-12 -506 H12';
+      if (m !== this.mouth) { this.mouth = m; this.put('mouth', 'd', m); }
+    }
+    fall() {
+      const h = this.h, side = Math.sign(h.a), score = Math.floor(h.t / TUNE.breath); let t = 0;
+      this.setState({ line: h.mode === 'alone' ? words.oops : words.timber, [h.mode]: score });
+      this.run((dt) => {
+        t += dt; const k = Math.min(1, t / 0.45);
+        this.put('tree', 'transform', at(195 - side * 85 * k * k, 570 - 8 * k) + ' rotate(' + side * (24 + 62 * k * k) + ')');
+        if (t > 1.15) {
+          this.setState({ phase: h.mode === 'alone' ? 'fell' : 'done' });
+          if (h.mode === 'together') this.pose(0);
+          return false;
+        }
+      });
+      return false;
+    }
+    lean = (d) => { if (this.h && (this.state.phase === 'alone' || this.state.phase === 'together')) this.h.v += d * TUNE.push; };
+
+    // Pointer acts on press; a click with detail 0 is the keyboard.
+    key_ = (fn) => (e) => { if (e.detail === 0) fn(); };
+    keys = (e) => {
+      if (e.repeat) return;
+      if (e.key === 'ArrowLeft') this.lean(-1);
+      if (e.key === 'ArrowRight') this.lean(1);
+      if (e.key === 'ArrowUp' && this.state.phase === 'walk') this.jump();
+    };
+    shareText() {
+      const s = this.state;
+      return fill(words.share, s.alone + s.together, s.alone, s.together) + ' ' + words.url;
+    }
+    share = () => {
+      const bad = () => this.setState({ shared: 'manual' });
+      if (canShare) { navigator.share({ text: this.shareText() }).catch(() => {}); return; }
+      try { navigator.clipboard.writeText(this.shareText()).then(() => this.setState({ shared: 'yes' }), bad); } catch (e) { bad(); }
+    };
+
+    renderVals() {
+      const s = this.state, p = s.phase, is = {};
+      ['intro', 'walk', 'riddle', 'ready', 'fell', 'arrive', 'done'].forEach((k) => { is[k] = p === k; });
+      const warm = p === 'arrive' || p === 'together' || p === 'done';
+      const vars = warm
+        ? '--sky1:#cdbbe6;--sky2:#fbdcc6;--sun:#f3a583;--hill:#c9b4d6;--brick:#c9785f;--roof:#7d4a58;--win:#ffe7a8;--tree:#7f9c7c;--lake:#b9c9ea;--grass:#a9c197;--path:#f0dcc4'
+        : '--sky1:#c9c5d0;--sky2:#dedae1;--sun:#ebe8ec;--hill:#bab4c3;--brick:#a39ba6;--roof:#837b8b;--win:#c9c4cd;--tree:#9aa09e;--lake:#b6bac6;--grass:#adb2ad;--path:#cdc8cc';
+      const max = Math.max(1, s.alone, s.together);
+      return {
+        is, vars, taken: s.taken, friends: warm ? 1 : 0,
+        lift: 'translateY(' + (shift - (p === 'done' ? 118 : 0)) + 'px)',
+        sceneLabel: warm ? words.sceneWarm : words.sceneGrey,
+        still: p !== 'walk',
+        leftIn: warm ? 'translate(0px, 0px)' : 'translate(-220px, 0px)',
+        rightIn: warm ? 'translate(0px, 0px)' : 'translate(240px, 0px)',
+        showCoins: p === 'walk' || p === 'riddle' || p === 'ready',
+        coinText: s.coins + ' ' + (s.coins === 1 ? words.coin : words.coins),
+        caption: s.caption,
+        holding: p === 'alone' || p === 'together',
+        breaths: s.breaths, breathWord: s.breaths === 1 ? words.breath : words.breaths, holdLine: s.line,
+        riddleNote: s.note,
+        readyText: fill(s.coins === 1 ? words.coinHelps : words.coinsHelp, s.coins),
+        fellTitle: fill(s.alone === 1 ? words.held1 : words.held, s.alone),
+        alone: s.alone, together: s.together, total: s.alone + s.together,
+        aloneW: Math.max(4, s.alone / max * 100) + '%', togetherW: Math.max(4, s.together / max * 100) + '%',
+        shareLabel: s.shared === 'yes' ? words.copied : canShare ? words.shareBtn : words.copyBtn,
+        shareFallback: s.shared === 'manual', shareText: this.shareText(),
+        start: this.start, again: this.start, share: this.share, keys: this.keys,
+        wrong: () => this.setState({ note: words.wrong }),
+        right: () => this.setState({ phase: 'ready', coins: s.coins + 5 }),
+        holdAlone: () => this.hold('alone'),
+        lookUp: () => { this.h = { mode: 'together' }; this.pose(0); this.setState({ phase: 'arrive' }); },
+        holdTogether: () => this.hold('together'),
+        jumpP: this.jump, jumpK: this.key_(this.jump),
+        leftP: () => this.lean(-1), leftK: this.key_(() => this.lean(-1)),
+        rightP: () => this.lean(1), rightK: this.key_(() => this.lean(1))
+      };
+    }
+  }
+
+  // Fills the page from the values renderVals() returns, through the data- attributes in the markup.
+  const stage = document.getElementById('stage');
+  const all = (a) => [...stage.querySelectorAll('[data-' + a + ']')];
+  const pick = (o, path) => path.split('.').reduce((v, k) => v[k], o);
+  const coins = all('coin');
+  const bound = { if: all('if'), text: all('text'), style: all('style'), label: all('label') };
+  let vals = {}, shift = 0;
+  function draw(v) {
+    vals = v;
+    stage.style.cssText = v.vars + ';transform:' + stage.style.transform + ';height:' + stage.style.height;
+    bound.if.forEach((n) => n.toggleAttribute('hidden', !pick(v, n.dataset.if)));
+    bound.text.forEach((n) => { const t = String(v[n.dataset.text]); if (n.textContent !== t) n.textContent = t; });
+    bound.label.forEach((n) => n.setAttribute('aria-label', v[n.dataset.label]));
+    bound.style.forEach((n) => n.dataset.style.split(';').forEach((d) => { const [k, name] = d.split(':'); n.style.setProperty(k, v[name]); }));
+    coins.forEach((n, i) => { n.style.opacity = v.taken[i] ? '0' : '1'; });
+  }
+  all('press').forEach((n) => n.addEventListener('pointerdown', () => vals[n.dataset.press]()));
+  all('click').forEach((n) => n.addEventListener('click', (e) => vals[n.dataset.click](e)));
+
+  const game = new Game();
+  document.addEventListener('keydown', game.keys);
+  // The stage is 390 units wide and at least 740 tall, scaled to the window.
+  function fit() {
+    const k = Math.min(innerWidth / 390, innerHeight / 740, 1.25), h = innerHeight / k;
+    shift = h - 844;
+    stage.style.height = h + 'px'; stage.style.transform = 'scale(' + k + ')';
+    draw(game.renderVals());
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>
+
+<style is:global>
+:root{color-scheme:light}
+html,body{height:100%}body{margin:0;overflow:hidden;background:#adb2ad}
+a{color:#3a2f4a}a:hover{color:#5e4a86}
+.hg,.hg button{font-family:'DM Sans',system-ui,sans-serif}
+.hg *{box-sizing:border-box}
+.hg svg *{transition:fill 1.4s,stop-color 1.4s}
+.hg .serif{font-family:'Baskervville',Georgia,serif;font-weight:400;margin:0}
+.hg .panel{position:absolute;left:0;right:0;bottom:0;background:#fffbf8;border-radius:28px 28px 0 0;padding:26px 24px 30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 -10px 30px rgba(58,40,80,.12)}
+.hg .panel p{margin:0;font-size:16px;line-height:23px;color:#5c5069}
+.hg .btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;border:1px solid #5e4a86;background:#5e4a86;color:#fffbf8;font-weight:600;font-size:16px;width:100%;cursor:pointer;text-decoration:none}
+.hg .btn.out{background:transparent;border-color:#cbbdd8;color:#3a2f4a}
+.hg button:focus-visible,.hg a:focus-visible{outline:3px solid #e89676;outline-offset:3px}
+.hg .pad{position:absolute;top:0;bottom:0;border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-end;justify-content:center}
+.hg .pad:focus-visible{outline-offset:-6px}
+.hg .knob{margin-bottom:56px;min-width:124px;height:76px;border-radius:999px;background:#fffbf8;color:#3a2f4a;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;box-shadow:0 6px 18px rgba(58,40,80,.18)}
+.hg .pad:active .knob{background:#5e4a86;color:#fffbf8}
+.hg .pill{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px 0 8px;border-radius:999px;background:#fffbf8;color:#3a2f4a;font-weight:600;font-size:15px}
+.hg .come{transition:transform 1.3s cubic-bezier(.2,.8,.3,1),opacity .8s}
+.when{display:contents}
+[hidden],g[hidden]{display:none!important}
+#stage{position:absolute;left:50%;top:0;width:390px;margin-left:-195px;transform-origin:50% 0;color:#3a2f4a;user-select:none;-webkit-user-select:none}
+@media (prefers-reduced-motion: reduce){.hg .come,.hg .lift,.hg svg *{transition:none!important}}
+.corner{position:fixed;top:14px;right:14px;z-index:2;display:flex;gap:4px;font:600 14px/1 'DM Sans',system-ui,sans-serif}
+.corner a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:#3a2f4a;text-decoration:none}
+.corner a:hover{text-decoration:underline}
+.corner a:focus-visible{outline:3px solid #e89676}
+</style>
