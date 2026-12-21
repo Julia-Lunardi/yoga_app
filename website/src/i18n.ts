@@ -46,7 +46,7 @@ export const UI = {
     skip: 'Spring til indhold',
     home: 'Mat & Meet, forside',
     nav: { practise: 'Dyrk yoga', teachers: 'Undervis', spaces: 'Tilbyd et lokale', events: 'Events', shop: 'Mat & More' },
-    join: 'Vær med i piloten',
+    join: 'Vær med fra start',
     openMenu: 'Åbn menu',
     closeMenu: 'Luk menu',
     language: 'Sprog',
